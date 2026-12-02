@@ -1,0 +1,74 @@
+/* ==========================================================
+   overview.css - styles only for index.html (project overview)
+   Owner: Nicolas
+   ========================================================== */
+
+.overview-hero {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow,
+.label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--teal);
+    margin: 0;
+}
+
+.lead {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 750px;
+}
+
+/* Original site vs. redesign: stacked on mobile, side by side on desktop */
+.compare-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.card-highlight {
+    border: 2px solid var(--teal);
+}
+
+.problem h3 {
+    margin-top: 0.3rem;
+}
+
+.checklist {
+    padding-left: 1.2rem;
+}
+
+.checklist li {
+    margin-bottom: 0.4rem;
+}
+
+/* Team table */
+.team-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+}
+
+.team-table th,
+.team-table td {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.team-table th {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+@media (min-width: 768px) {
+    .compare-links {
+        grid-template-columns: 1fr 1fr;
+    }
+}
