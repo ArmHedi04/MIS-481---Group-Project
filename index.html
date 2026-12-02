@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MIS 481 Project 2: redesign concept for the Love's Accounting website.">
+    <title>Project Overview | Love's Accounting Redesign (MIS 481)</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/overview.css">
+</head>
+<body>
+    <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="html/home.html">Love's <span>Accounting</span></a>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <ul class="nav-links" id="main-nav">
+                <li><a href="index.html" class="active" aria-current="page">Project</a></li>
+                <li><a href="html/home.html">Home</a></li>
+                <li><a href="html/services.html">Services</a></li>
+                <li><a href="html/about.html">About</a></li>
+                <li><a href="html/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Intro: business name and description -->
+        <section class="overview-hero">
+            <div class="container">
+                <p class="eyebrow">MIS 481 &middot; Project 2 &middot; Website redesign concept</p>
+                <h1>Love's Accounting</h1>
+                <p class="lead">An independent accounting practice in Hillcrest, San Diego, offering bookkeeping,
+                    accounting, tax planning, payroll, human resources support and QuickBooks training to
+                    individuals and small businesses. Its motto: "small by design, personal, professional, affordable."</p>
+            </div>
+        </section>
+
+        <!-- 2. Links: original website vs. our redesign -->
+        <section>
+            <div class="container compare-links">
+                <div class="card">
+                    <p class="label">Original website</p>
+                    <h2>lovesaccounting.com</h2>
+                    <p>The current public website of the business.</p>
+                    <a class="btn btn-outline" href="https://www.lovesaccounting.com" target="_blank" rel="noopener">Visit original site (new tab)</a>
+                </div>
+                <div class="card card-highlight">
+                    <p class="label">Proposed redesign</p>
+                    <h2>Our redesign concept</h2>
+                    <p>A modern, mobile-friendly version built by our team.</p>
+                    <a class="btn" href="html/home.html">View the redesign</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Problems we found and how the redesign fixes them -->
+        <section>
+            <div class="container">
+                <h2>Three problems we found</h2>
+                <div class="card-grid">
+                    <article class="card problem">
+                        <p class="label">Problem 1</p>
+                        <h3>Images that don't match the content</h3>
+                        <p><strong>Why it matters:</strong> pages feel disjointed and visitors are not sure what a section is about.</p>
+                        <p><strong>Our fix:</strong> every section uses a visual that matches its content.</p>
+                    </article>
+                    <article class="card problem">
+                        <p class="label">Problem 2</p>
+                        <h3>Links that go to the wrong place</h3>
+                        <p><strong>Why it matters:</strong> the Google button opens a generic Google page, and the YouTube video replaces the website in the same tab, so visitors leave.</p>
+                        <p><strong>Our fix:</strong> the Google button points to the real business listing, external links open in a new tab, and the video is embedded on the page.</p>
+                    </article>
+                    <article class="card problem">
+                        <p class="label">Problem 3</p>
+                        <h3>Weak navigation and color scheme</h3>
+                        <p><strong>Why it matters:</strong> an accounting firm needs to look credible; a dated design lowers client trust.</p>
+                        <p><strong>Our fix:</strong> a simple 4-page menu that works on mobile, plus a consistent navy and teal palette with clear typography.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. What the redesign includes -->
+        <section>
+            <div class="container">
+                <h2>What the redesign includes</h2>
+                <ul class="checklist">
+                    <li>Responsive design for desktop and mobile, with a mobile menu button</li>
+                    <li>The original 9 menu sections reorganized into 4 clear pages: Home, Services, About, Contact</li>
+                    <li>Interactive fee estimator on the Services page</li>
+                    <li>Interactive FAQ on the About page</li>
+                    <li>Technology enhancement: appointment request form in demo mode on the Contact page</li>
+                    <li>Academic-project disclaimer in the footer of every page</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5. Team: names and roles (replace [Name] with real names) -->
+        <section>
+            <div class="container">
+                <h2>Our team</h2>
+                <table class="team-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Main contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nicolas</td>
+                            <td>UX/UI Designer &amp; Lead Front-End Developer</td>
+                            <td>Wireframe, design system, shared header/footer, mobile menu, project overview page</td>
+                        </tr>
+                        <tr>
+                            <td>[Name]</td>
+                            <td>Project Manager &amp; GitHub Coordinator</td>
+                            <td>Home page, pull request reviews, Netlify deployment</td>
+                        </tr>
+                        <tr>
+                            <td>[Name]</td>
+                            <td>Business Analyst</td>
+                            <td>Services page and fee estimator</td>
+                        </tr>
+                        <tr>
+                            <td>[Name]</td>
+                            <td>Content, AI &amp; Quality Specialist</td>
+                            <td>About page, interactive FAQ, AI-use log, testing</td>
+                        </tr>
+                        <tr>
+                            <td>[Name]</td>
+                            <td>Front-End Developer</td>
+                            <td>Contact page and appointment request form</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== SHARED FOOTER (owner: Nicolas). Same on all 5 pages. ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>Love's Accounting &middot; Hillcrest, San Diego &middot; Bookkeeping, accounting, tax planning, payroll and QuickBooks training</p>
+            <p><a href="html/contact.html">Contact</a> &middot; <a href="https://www.lovesaccounting.com" target="_blank" rel="noopener">Original website</a></p>
+            <p class="disclaimer">Academic project for MIS 481 at San Diego State University. This is a student redesign concept,
+                not the official website of Love's Accounting, and it is not affiliated with or endorsed by the business.
+                Forms on this site are demonstrations only and do not send or store any data.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
