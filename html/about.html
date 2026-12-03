@@ -5,45 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="About Love's Accounting, a small accounting practice in Hillcrest, San Diego.">
     <title>About | Love's Accounting (Redesign Concept)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
-    <!-- Page owner: create css/your-page.css, then remove the comment marks around the next line -->
+    <!-- Page owner: create css/about.css, then remove the comment marks around the next line -->
     <!-- <link rel="stylesheet" href="../css/about.css"> -->
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
+    <div class="tax-bar">
+        <p class="container"><span id="tax-text">Tax Day is April 15.</span> <a href="contact.html">Plan ahead with us</a></p>
+    </div>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="logo" href="home.html">Love's <span>Accounting</span></a>
-            <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <a class="logo" href="home.html"><span class="logo-mark" aria-hidden="true">L</span>Love's Accounting</a>
             <ul class="nav-links" id="main-nav">
                 <li><a href="../index.html">Project</a></li>
                 <li><a href="home.html">Home</a></li>
                 <li><a href="services.html">Services</a></li>
                 <li><a href="about.html" class="active" aria-current="page">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html" class="nav-cta">Book a call</a></li>
             </ul>
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+                </button>
+                <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            </div>
         </div>
     </header>
 
     <main class="container">
-        <!-- WIREFRAME: Teammate 4 (About) replaces each grey box with real content -->
+        <!-- WIREFRAME: Carmen (About) replaces each dashed box with real content.
+             Add class="reveal" to your sections and cards so they appear on scroll. -->
         <section>
-            <div class="wf">
-                <p class="wf-owner">Teammate 4 &middot; About</p>
+            <div class="wf reveal">
+                <p class="wf-owner">Carmen &middot; About</p>
                 <h3>Our story</h3>
-                <p>Who the firm is, where it is (Hillcrest, San Diego) and the idea of "small by design". Use only facts from the original site; with an image that matches the text.</p>
+                <p>Who the firm is, where it is (Hillcrest, San Diego) and the idea of "small by design". Only facts from the original site, with a photo that matches the text.</p>
             </div>
-        </section>
-        <section>
-            <div class="wf">
-                <p class="wf-owner">Teammate 4 &middot; About</p>
+            <div class="wf reveal">
+                <p class="wf-owner">Carmen &middot; About</p>
                 <h3>Values</h3>
-                <p>3 cards: Personal, Professional, Affordable, each with one sentence.</p>
+                <p>3 cards: Personal, Professional, Affordable, each with an icon and one sentence.</p>
             </div>
-        </section>
-        <section>
-            <div class="wf">
-                <p class="wf-owner">Teammate 4 &middot; About &middot; JS FEATURE 2</p>
+            <div class="wf reveal">
+                <p class="wf-owner">Carmen &middot; About &middot; JS FEATURE 2</p>
                 <h3>Interactive FAQ</h3>
                 <p>6 to 8 common client questions. Click a question &rarr; JavaScript shows or hides its answer (classList.toggle).</p>
             </div>
@@ -53,7 +63,7 @@
     <!-- ===== SHARED FOOTER (owner: Nicolas). Same on all 5 pages. ===== -->
     <footer class="site-footer">
         <div class="container">
-            <p>Love's Accounting &middot; Hillcrest, San Diego &middot; Bookkeeping, accounting, tax planning, payroll and QuickBooks training</p>
+            <p><strong>Love's Accounting</strong> &middot; Hillcrest, San Diego &middot; Bookkeeping, accounting, tax planning, payroll and QuickBooks training</p>
             <p><a href="contact.html">Contact</a> &middot; <a href="https://www.lovesaccounting.com" target="_blank" rel="noopener">Original website</a></p>
             <p class="disclaimer">Academic project for MIS 481 at San Diego State University. This is a student redesign concept,
                 not the official website of Love's Accounting, and it is not affiliated with or endorsed by the business.
@@ -62,7 +72,7 @@
     </footer>
 
     <script src="../js/main.js"></script>
-    <!-- Page owner: create js/your-page.js, then remove the comment marks around the next line -->
+    <!-- Page owner: create js/about.js, then remove the comment marks around the next line -->
     <!-- <script src="../js/about.js"></script> -->
 </body>
 </html>

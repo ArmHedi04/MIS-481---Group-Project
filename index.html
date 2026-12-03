@@ -5,137 +5,155 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="MIS 481 Project 2: redesign concept for the Love's Accounting website.">
     <title>Project Overview | Love's Accounting Redesign (MIS 481)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/overview.css">
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
+    <div class="tax-bar">
+        <p class="container"><span id="tax-text">Tax Day is April 15.</span> <a href="html/contact.html">Plan ahead with us</a></p>
+    </div>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="logo" href="html/home.html">Love's <span>Accounting</span></a>
-            <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <a class="logo" href="html/home.html"><span class="logo-mark" aria-hidden="true">L</span>Love's Accounting</a>
             <ul class="nav-links" id="main-nav">
                 <li><a href="index.html" class="active" aria-current="page">Project</a></li>
                 <li><a href="html/home.html">Home</a></li>
                 <li><a href="html/services.html">Services</a></li>
                 <li><a href="html/about.html">About</a></li>
                 <li><a href="html/contact.html">Contact</a></li>
+                <li><a href="html/contact.html" class="nav-cta">Book a call</a></li>
             </ul>
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+                </button>
+                <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            </div>
         </div>
     </header>
 
     <main>
-        <!-- 1. Intro: business name and description -->
+        <!-- 1. Intro: business, links to the original site and to the redesign -->
         <section class="overview-hero">
-            <div class="container">
-                <p class="eyebrow">MIS 481 &middot; Project 2 &middot; Website redesign concept</p>
-                <h1>Love's Accounting</h1>
-                <p class="lead">An independent accounting practice in Hillcrest, San Diego, offering bookkeeping,
-                    accounting, tax planning, payroll, human resources support and QuickBooks training to
-                    individuals and small businesses. Its motto: "small by design, personal, professional, affordable."</p>
+            <div class="container hero-grid">
+                <div>
+                    <p class="eyebrow">MIS 481 &middot; Project 2 &middot; Redesign concept</p>
+                    <h1>Love's Accounting, redesigned.</h1>
+                    <p class="lead">An independent accounting practice in Hillcrest, San Diego, offering bookkeeping,
+                        accounting, tax planning, payroll, human resources support and QuickBooks training.
+                        Its motto: "small by design, personal, professional, affordable."</p>
+                    <div class="hero-buttons">
+                        <a class="btn" href="html/home.html">View the redesign</a>
+                        <a class="btn btn-outline" href="https://www.lovesaccounting.com" target="_blank" rel="noopener">Original site (new tab)</a>
+                    </div>
+                </div>
+                <aside class="glance card">
+                    <p class="eyebrow">At a glance</p>
+                    <dl>
+                        <dt>Business</dt><dd>Love's Accounting</dd>
+                        <dt>Location</dt><dd>Hillcrest, San Diego</dd>
+                        <dt>Original site</dt><dd><a href="https://www.lovesaccounting.com" target="_blank" rel="noopener">lovesaccounting.com</a></dd>
+                        <dt>Our redesign</dt><dd>5 pages, responsive, with dark mode</dd>
+                    </dl>
+                </aside>
             </div>
         </section>
 
-        <!-- 2. Links: original website vs. our redesign -->
-        <section>
-            <div class="container compare-links">
-                <div class="card">
-                    <p class="label">Original website</p>
-                    <h2>lovesaccounting.com</h2>
-                    <p>The current public website of the business.</p>
-                    <a class="btn btn-outline" href="https://www.lovesaccounting.com" target="_blank" rel="noopener">Visit original site (new tab)</a>
-                </div>
-                <div class="card card-highlight">
-                    <p class="label">Proposed redesign</p>
-                    <h2>Our redesign concept</h2>
-                    <p>A modern, mobile-friendly version built by our team.</p>
-                    <a class="btn" href="html/home.html">View the redesign</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Problems we found and how the redesign fixes them -->
-        <section>
+        <!-- 2. Problems we found and how the redesign fixes them -->
+        <section class="section-soft">
             <div class="container">
-                <h2>Three problems we found</h2>
+                <h2 class="reveal">Three problems we found</h2>
                 <div class="card-grid">
-                    <article class="card problem">
-                        <p class="label">Problem 1</p>
+                    <article class="card reveal">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="2"/><path d="M20 16l-5-5-9 8"/></svg>
+                        <p class="eyebrow problem-number">Problem 1</p>
                         <h3>Images that don't match the content</h3>
                         <p><strong>Why it matters:</strong> pages feel disjointed and visitors are not sure what a section is about.</p>
                         <p><strong>Our fix:</strong> every section uses a visual that matches its content.</p>
                     </article>
-                    <article class="card problem">
-                        <p class="label">Problem 2</p>
+                    <article class="card reveal">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+                        <p class="eyebrow problem-number">Problem 2</p>
                         <h3>Links that go to the wrong place</h3>
                         <p><strong>Why it matters:</strong> the Google button opens a generic Google page, and the YouTube video replaces the website in the same tab, so visitors leave.</p>
-                        <p><strong>Our fix:</strong> the Google button points to the real business listing, external links open in a new tab, and the video is embedded on the page.</p>
+                        <p><strong>Our fix:</strong> the Google button points to the real listing, external links open in a new tab, and the video is embedded on the page.</p>
                     </article>
-                    <article class="card problem">
-                        <p class="label">Problem 3</p>
+                    <article class="card reveal">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .3-2.4 1.6-2.4H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="11" r="1"/></svg>
+                        <p class="eyebrow problem-number">Problem 3</p>
                         <h3>Weak navigation and color scheme</h3>
                         <p><strong>Why it matters:</strong> an accounting firm needs to look credible; a dated design lowers client trust.</p>
-                        <p><strong>Our fix:</strong> a simple 4-page menu that works on mobile, plus a consistent navy and teal palette with clear typography.</p>
+                        <p><strong>Our fix:</strong> a simple 4-page menu that works on mobile, one accent color, clear typography and a dark mode.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- 4. What the redesign includes -->
+        <!-- 3. What the redesign includes -->
         <section>
-            <div class="container">
-                <h2>What the redesign includes</h2>
-                <ul class="checklist">
-                    <li>Responsive design for desktop and mobile, with a mobile menu button</li>
-                    <li>The original 9 menu sections reorganized into 4 clear pages: Home, Services, About, Contact</li>
-                    <li>Interactive fee estimator on the Services page</li>
-                    <li>Interactive FAQ on the About page</li>
-                    <li>Technology enhancement: appointment request form in demo mode on the Contact page</li>
-                    <li>Academic-project disclaimer in the footer of every page</li>
+            <div class="container features">
+                <h2 class="reveal">What's new in the redesign</h2>
+                <ul class="feature-list">
+                    <li class="reveal"><strong>Responsive design</strong> with a one-column mobile menu</li>
+                    <li class="reveal"><strong>Tax Day countdown</strong> in the top bar of every page</li>
+                    <li class="reveal"><strong>Dark mode</strong> that remembers your choice</li>
+                    <li class="reveal"><strong>Scroll animations</strong>: sections appear as you scroll</li>
+                    <li class="reveal"><strong>Animated stats</strong> on the Home page</li>
+                    <li class="reveal"><strong>Fee estimator</strong> on the Services page</li>
+                    <li class="reveal"><strong>Interactive FAQ</strong> on the About page</li>
+                    <li class="reveal"><strong>Appointment request form</strong> (demo mode) on the Contact page</li>
+                    <li class="reveal"><strong>A hidden extra</strong>: type 1040 on any page</li>
                 </ul>
             </div>
         </section>
 
-        <!-- 5. Team: names and roles (replace [Name] with real names) -->
-        <section>
+        <!-- 4. Team: names and roles -->
+        <section class="section-soft">
             <div class="container">
-                <h2>Our team</h2>
-                <table class="team-table">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Role</th>
-                            <th>Main contribution</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Nicolas</td>
-                            <td>UX/UI Designer &amp; Lead Front-End Developer</td>
-                            <td>Wireframe, design system, shared header/footer, mobile menu, project overview page</td>
-                        </tr>
-                        <tr>
-                            <td>[Name]</td>
-                            <td>Project Manager &amp; GitHub Coordinator</td>
-                            <td>Home page, pull request reviews, Netlify deployment</td>
-                        </tr>
-                        <tr>
-                            <td>[Name]</td>
-                            <td>Business Analyst</td>
-                            <td>Services page and fee estimator</td>
-                        </tr>
-                        <tr>
-                            <td>[Name]</td>
-                            <td>Content, AI &amp; Quality Specialist</td>
-                            <td>About page, interactive FAQ, AI-use log, testing</td>
-                        </tr>
-                        <tr>
-                            <td>[Name]</td>
-                            <td>Front-End Developer</td>
-                            <td>Contact page and appointment request form</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <h2 class="reveal">Our team</h2>
+                <div class="table-wrap reveal">
+                    <table class="team-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Main contribution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nicolas</td>
+                                <td>UX/UI Designer &amp; Lead Front-End Developer</td>
+                                <td>Wireframe, visual design, shared header and footer, mobile menu, dark mode, Tax Day countdown, scroll animations, project overview page</td>
+                            </tr>
+                            <tr>
+                                <td>Aarman</td>
+                                <td>Project Manager &amp; GitHub Coordinator</td>
+                                <td>Home page, animated stats, pull request reviews, Netlify deployment</td>
+                            </tr>
+                            <tr>
+                                <td>Brendan</td>
+                                <td>Business Analyst</td>
+                                <td>Services page and fee estimator</td>
+                            </tr>
+                            <tr>
+                                <td>Carmen</td>
+                                <td>Content, AI &amp; Quality Specialist</td>
+                                <td>About page, interactive FAQ, AI-use log, testing</td>
+                            </tr>
+                            <tr>
+                                <td>Leonardo</td>
+                                <td>Front-End Developer</td>
+                                <td>Contact page and appointment request form</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </main>
@@ -143,7 +161,7 @@
     <!-- ===== SHARED FOOTER (owner: Nicolas). Same on all 5 pages. ===== -->
     <footer class="site-footer">
         <div class="container">
-            <p>Love's Accounting &middot; Hillcrest, San Diego &middot; Bookkeeping, accounting, tax planning, payroll and QuickBooks training</p>
+            <p><strong>Love's Accounting</strong> &middot; Hillcrest, San Diego &middot; Bookkeeping, accounting, tax planning, payroll and QuickBooks training</p>
             <p><a href="html/contact.html">Contact</a> &middot; <a href="https://www.lovesaccounting.com" target="_blank" rel="noopener">Original website</a></p>
             <p class="disclaimer">Academic project for MIS 481 at San Diego State University. This is a student redesign concept,
                 not the official website of Love's Accounting, and it is not affiliated with or endorsed by the business.
