@@ -5,44 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Bookkeeping, accounting, tax planning, payroll, HR and QuickBooks training services.">
     <title>Services | Love's Accounting (Redesign Concept)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
-    <!-- Page owner: create css/your-page.css, then remove the comment marks around the next line -->
+    <!-- Page owner: create css/services.css, then remove the comment marks around the next line -->
     <!-- <link rel="stylesheet" href="../css/services.css"> -->
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
+    <div class="tax-bar">
+        <p class="container"><span id="tax-text">Tax Day is April 15.</span> <a href="contact.html">Plan ahead with us</a></p>
+    </div>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="logo" href="home.html">Love's <span>Accounting</span></a>
-            <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <a class="logo" href="home.html"><span class="logo-mark" aria-hidden="true">L</span>Love's Accounting</a>
             <ul class="nav-links" id="main-nav">
                 <li><a href="../index.html">Project</a></li>
                 <li><a href="home.html">Home</a></li>
                 <li><a href="services.html" class="active" aria-current="page">Services</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html" class="nav-cta">Book a call</a></li>
             </ul>
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+                </button>
+                <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            </div>
         </div>
     </header>
 
     <main class="container">
-        <!-- WIREFRAME: Teammate 3 (Services) replaces each grey box with real content -->
+        <!-- WIREFRAME: Teammate 3 (Services) replaces each dashed box with real content.
+             Add class="reveal" to your sections and cards so they appear on scroll. -->
         <section>
-            <div class="wf">
+            <div class="wf reveal">
                 <p class="wf-owner">Teammate 3 &middot; Services</p>
                 <h3>Page intro</h3>
                 <p>Heading "Our services" and 1 to 2 sentences. Replaces the original site's 9 separate menu pages with one clear page.</p>
             </div>
-        </section>
-        <section>
-            <div class="wf">
+            <div class="wf reveal">
                 <p class="wf-owner">Teammate 3 &middot; Services</p>
-                <h3>Service cards</h3>
-                <p>One card per service: Bookkeeping, Accounting (incl. trust accounting), Tax planning, Payroll &amp; HR, QuickBooks training, Financial reporting &amp; analysis. Who it is for + what is included.</p>
+                <h3>Service cards with icons</h3>
+                <p>One card per service: Bookkeeping, Accounting (incl. trust accounting), Tax planning, Payroll &amp; HR, QuickBooks training, Financial reporting &amp; analysis. Icon + who it is for + what is included.</p>
             </div>
-        </section>
-        <section>
-            <div class="wf">
+            <div class="wf reveal">
                 <p class="wf-owner">Teammate 3 &middot; Services &middot; JS FEATURE 1</p>
                 <h3>Fee estimator (interactive)</h3>
                 <p>Form: choose a service (select) + number of monthly transactions (number input) &rarr; JavaScript shows an estimated monthly price. Label it clearly: "Illustrative prices for this academic demo, not a real quote".</p>
@@ -53,7 +63,7 @@
     <!-- ===== SHARED FOOTER (owner: Nicolas). Same on all 5 pages. ===== -->
     <footer class="site-footer">
         <div class="container">
-            <p>Love's Accounting &middot; Hillcrest, San Diego &middot; Bookkeeping, accounting, tax planning, payroll and QuickBooks training</p>
+            <p><strong>Love's Accounting</strong> &middot; Hillcrest, San Diego &middot; Bookkeeping, accounting, tax planning, payroll and QuickBooks training</p>
             <p><a href="contact.html">Contact</a> &middot; <a href="https://www.lovesaccounting.com" target="_blank" rel="noopener">Original website</a></p>
             <p class="disclaimer">Academic project for MIS 481 at San Diego State University. This is a student redesign concept,
                 not the official website of Love's Accounting, and it is not affiliated with or endorsed by the business.
@@ -62,7 +72,7 @@
     </footer>
 
     <script src="../js/main.js"></script>
-    <!-- Page owner: create js/your-page.js, then remove the comment marks around the next line -->
+    <!-- Page owner: create js/services.js, then remove the comment marks around the next line -->
     <!-- <script src="../js/services.js"></script> -->
 </body>
 </html>
