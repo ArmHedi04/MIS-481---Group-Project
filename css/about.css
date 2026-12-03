@@ -1,7 +1,3 @@
-/* About page styles - owner: Carmen */
-
-/* ---------- 1. Hero and two-column layouts ---------- */
-
 /* ==========================================================
    about.css - styles only for html/about.html
    Owner: Carmen
@@ -170,9 +166,28 @@ html {
     font-size: 1rem;
 }
 
-.credit {
-    font-size: 0.9rem;
-    font-weight: 600;
+/* Credentials card (facts from her wikiHow profile) */
+.credentials {
+    border-left: 4px solid var(--accent);
+    background-color: var(--bg-soft);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+}
+
+.credentials-title {
+    font-weight: 800;
+    margin: 0 0 0.5rem;
+}
+
+.credentials ul {
+    margin: 0 0 0.75rem;
+    padding-left: 1.2rem;
+    color: var(--text-muted);
+}
+
+.credentials a {
+    font-weight: 700;
 }
 
 /* ---------- 5. Timeline ---------- */
