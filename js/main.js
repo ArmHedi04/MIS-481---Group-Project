@@ -1,15 +1,16 @@
 // ==========================================================
 // main.js - shared by all 5 pages
-// Owner: Nicolas. Opens and closes the navigation menu on mobile.
+// Owner: Nicolas. Each numbered block is one feature.
 // Teammates: put your page features in your own file
-// (js/services.js, js/about.js, js/contact.js).
+// (js/home.js, js/services.js, js/about.js, js/contact.js).
 // ==========================================================
 
-// 1. Find the button and the list of links in the page
+// ---------- 1. Mobile menu ----------
+// Find the button and the list of links in the page
 const menuButton = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
-// 2. When the button is clicked, show or hide the links
+// When the button is clicked, show or hide the links
 menuButton.addEventListener("click", toggleMenu);
 
 function toggleMenu() {
@@ -21,3 +22,25 @@ function toggleMenu() {
     menuButton.setAttribute("aria-expanded", isOpen);
 }
 
+// ---------- 2. Tax Day countdown ----------
+// Shows how many days are left until April 15 in the top bar.
+const taxText = document.querySelector("#tax-text");
+
+if (taxText) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);               // ignore the time of day
+
+    let taxDay = new Date(today.getFullYear(), 3, 15);   // months start at 0: 3 = April
+    if (today > taxDay) {
+        taxDay = new Date(today.getFullYear() + 1, 3, 15); // already passed: next year
+    }
+
+    const msPerDay = 1000 * 60 * 60 * 24;
+    const daysLeft = Math.round((taxDay - today) / msPerDay);
+
+    if (daysLeft === 0) {
+        taxText.textContent = "Tax Day is today.";
+    } else {
+        taxText.textContent = "Tax Day is in " + daysLeft + " days.";
+    }
+}
