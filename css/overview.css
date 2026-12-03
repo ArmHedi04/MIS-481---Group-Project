@@ -4,71 +4,114 @@
    ========================================================== */
 
 .overview-hero {
-    background-color: var(--white);
-    border-bottom: 1px solid var(--border);
+    padding: 4.5rem 0 4rem;
 }
 
-.eyebrow,
-.label {
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--teal);
+.overview-hero h1 {
     margin: 0;
 }
 
-.lead {
-    font-size: 1.15rem;
-    color: var(--text-muted);
-    max-width: 750px;
-}
-
-/* Original site vs. redesign: stacked on mobile, side by side on desktop */
-.compare-links {
+.hero-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 2.5rem;
+    align-items: center;
 }
 
-.card-highlight {
-    border: 2px solid var(--teal);
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
 }
 
-.problem h3 {
-    margin-top: 0.3rem;
+/* "At a glance" card: a definition list in two columns */
+.glance dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1.25rem;
+    margin: 0;
 }
 
-.checklist {
-    padding-left: 1.2rem;
+.glance dt {
+    color: var(--text-muted);
 }
 
-.checklist li {
-    margin-bottom: 0.4rem;
+.glance dd {
+    margin: 0;
+    font-weight: 700;
 }
 
-/* Team table */
+.problem-number {
+    margin-top: 1rem;
+}
+
+/* Feature list with an orange check mark before each item */
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.feature-list li {
+    position: relative;
+    padding: 1rem 1rem 1rem 3rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+}
+
+.feature-list li::before {
+    content: "\2713";          /* check mark character */
+    position: absolute;
+    left: 1.1rem;
+    top: 1rem;
+    color: var(--accent);
+    font-weight: 800;
+}
+
+/* Team table: scrolls sideways on small phones instead of breaking the layout */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+}
+
 .team-table {
     width: 100%;
+    min-width: 560px;
     border-collapse: collapse;
-    background-color: var(--white);
 }
 
 .team-table th,
 .team-table td {
     text-align: left;
-    padding: 0.75rem;
+    padding: 1rem 1.25rem;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
 }
 
 .team-table th {
-    background-color: var(--navy);
-    color: var(--white);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
 }
 
-@media (min-width: 768px) {
-    .compare-links {
-        grid-template-columns: 1fr 1fr;
+.team-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+@media (min-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1.4fr 1fr;
+    }
+
+    .feature-list {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
