@@ -9,24 +9,21 @@ Not the official website of the business.
 
 | Page | File | Owner | Interactive feature |
 | --- | --- | --- | --- |
-| Project overview | `index.html` | Nicolas | - |
-| Home | `html/home.html` | Teammate 2 | Animated stats counters (JS) |
-| Services | `html/services.html` | Teammate 3 | Fee estimator (JS) |
-| About | `html/about.html` | Teammate 4 | Interactive FAQ (JS) |
-| Contact | `html/contact.html` | Teammate 5 | Appointment request form, demo mode (JS) |
-
-Shared features on every page (Nicolas, `js/main.js`): mobile menu, Tax Day countdown,
-header that shrinks on scroll, dark mode, scroll animations and a hidden easter egg.
+| Project overview + shared features | `index.html`, `js/main.js` | Nicolas | Dark mode, Tax Day countdown, scroll animations, sticky header, mobile menu, easter egg (JS) |
+| Home | `html/home.html` | Aarman | Animated stats counters (JS) |
+| Services | `html/services.html` | Brendan | Fee estimator (JS) |
+| About | `html/about.html` | Carmen | Interactive FAQ (JS) |
+| Contact | `html/contact.html` | Leonardo | Appointment request form, demo mode (JS) |
 
 ## Team roles
 
 | Name | Role | Branch |
 | --- | --- | --- |
 | Nicolas | UX/UI Designer & Lead Front-End Developer | `nicolas-layout-base`, `nicolas-visual-design` |
-| [Name] | Project Manager & GitHub Coordinator | `name-home` |
-| [Name] | Business Analyst | `name-services` |
-| [Name] | Content, AI & Quality Specialist | `name-about` |
-| [Name] | Front-End Developer | `name-contact` |
+| Aarman | Project Manager & GitHub Coordinator | `name-home` |
+| Brendan | Business Analyst | `name-services` |
+| Carmen | Content, AI & Quality Specialist | `name-about` |
+| Leonardo | Front-End Developer | `name-contact` |
 
 ## Team rules (to avoid merge conflicts)
 
