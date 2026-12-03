@@ -458,3 +458,47 @@ body.dark .icon-moon {
         transition: none;
     }
 }
+
+/* ---------- 12. Easter egg: type 1040 ----------
+   main.js creates falling receipts and a message. */
+.receipt {
+    position: fixed;
+    top: -50px;
+    z-index: 50;
+    width: 26px;
+    height: 34px;
+    border-radius: 3px;
+    background-color: #ffffff;
+    border: 1px solid #d6d3cc;
+    /* three grey lines that look like printed text */
+    background-image: repeating-linear-gradient(#ffffff 0 6px, #cfcac0 6px 8px);
+    pointer-events: none;
+    animation: fall 2.4s ease-in forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(280deg);
+    }
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 60;
+    transform: translateX(-50%);
+    width: min(90%, 460px);
+    background-color: var(--text);
+    color: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .receipt {
+        display: none;
+    }
+}

@@ -112,3 +112,52 @@ const revealObserver = new IntersectionObserver(function (entries) {
 for (let item of revealItems) {
     revealObserver.observe(item);
 }
+
+// ---------- 6. Easter egg: type 1040 ----------
+// 1040 is the US individual income tax form. Typing it anywhere
+// (outside a form field) makes receipts fall and shows a tax tip.
+let typedKeys = "";
+
+document.addEventListener("keydown", function (event) {
+    // Do not react while someone is typing in a form
+    const tag = event.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        return;
+    }
+
+    // Keep only the last 4 keys pressed
+    typedKeys = (typedKeys + event.key).slice(-4);
+
+    if (typedKeys === "1040") {
+        typedKeys = "";
+        launchReceipts();
+        showToast("You found Form 1040! Tip: the IRS generally recommends keeping tax records for 3 years.");
+    }
+});
+
+function launchReceipts() {
+    for (let i = 0; i < 20; i++) {
+        const receipt = document.createElement("span");
+        receipt.className = "receipt";
+        receipt.style.left = Math.random() * 100 + "vw";              // random column
+        receipt.style.animationDelay = Math.random() * 0.8 + "s";     // not all at once
+        document.body.appendChild(receipt);
+
+        // Remove it from the page when the animation is over
+        setTimeout(function () {
+            receipt.remove();
+        }, 3500);
+    }
+}
+
+function showToast(message) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    setTimeout(function () {
+        toast.remove();
+    }, 5000);
+}
