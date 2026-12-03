@@ -55,3 +55,39 @@ window.addEventListener("scroll", function () {
         siteHeader.classList.toggle("scrolled", window.scrollY > 20);
     }
 });
+
+// ---------- 4. Dark mode ----------
+// The button adds or removes the class "dark" on <body>.
+// localStorage remembers the choice when you change page.
+const themeButton = document.querySelector("#theme-toggle");
+
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+if (themeButton) {
+    updateThemeButton();
+    themeButton.addEventListener("click", switchTheme);
+}
+
+function switchTheme() {
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+    if (isDark) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+    updateThemeButton();
+}
+
+function updateThemeButton() {
+    const isDark = document.body.classList.contains("dark");
+    themeButton.setAttribute("aria-pressed", isDark);
+    if (isDark) {
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+    } else {
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+    }
+}
