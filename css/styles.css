@@ -434,3 +434,27 @@ body.dark .icon-sun {
 body.dark .icon-moon {
     display: none;
 }
+
+/* ---------- 11. Scroll animations ----------
+   Add class="reveal" to any section or card.
+   main.js adds "reveal-ready" to <body> (so without JavaScript
+   nothing is hidden) and "visible" when the element enters the screen. */
+.reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-ready .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Respect people who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

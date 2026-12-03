@@ -91,3 +91,24 @@ function updateThemeButton() {
         themeButton.setAttribute("aria-label", "Switch to dark mode");
     }
 }
+
+// ---------- 5. Scroll animations ----------
+// Every element with class="reveal" appears when it enters the screen.
+const revealItems = document.querySelectorAll(".reveal");
+
+// Only hide things once we know JavaScript is running
+document.body.classList.add("reveal-ready");
+
+// IntersectionObserver tells us when an element becomes visible on screen
+const revealObserver = new IntersectionObserver(function (entries) {
+    for (let entry of entries) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);   // animate only once
+        }
+    }
+}, { threshold: 0.15 });   // 15% of the element must be visible
+
+for (let item of revealItems) {
+    revealObserver.observe(item);
+}
