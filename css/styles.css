@@ -390,3 +390,18 @@ section {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+/* ---------- 9. Header on scroll ----------
+   main.js adds "scrolled" when the page moves down:
+   the header gets shorter and shows a soft shadow. */
+.header-inner {
+    transition: min-height 0.3s ease;
+}
+
+.site-header.scrolled {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.site-header.scrolled .header-inner {
+    min-height: 60px;
+}

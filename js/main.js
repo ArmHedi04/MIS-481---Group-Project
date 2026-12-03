@@ -44,3 +44,14 @@ if (taxText) {
         taxText.textContent = "Tax Day is in " + daysLeft + " days.";
     }
 }
+
+// ---------- 3. Header on scroll ----------
+// When the page moves down more than 20px, the header gets the class "scrolled".
+const siteHeader = document.querySelector(".site-header");
+
+window.addEventListener("scroll", function () {
+    // toggle(name, condition): adds the class if the condition is true, removes it if false
+    if (siteHeader) {
+        siteHeader.classList.toggle("scrolled", window.scrollY > 20);
+    }
+});
