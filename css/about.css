@@ -1,0 +1,468 @@
+/* ==========================================================
+   about.css - styles only for html/about.html
+   Owner: Carmen
+   Only color variables are used, so the page works in dark mode.
+   Buttons: same size, one column on mobile (feedback from Project 1).
+   ========================================================== */
+
+/* Smooth scroll for the "Meet Gina / Our story / FAQ" buttons */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Leave space for the sticky header when jumping to a section */
+#gina,
+#story,
+#faq {
+    scroll-margin-top: 80px;
+}
+
+/* A word in the accent color inside a heading */
+.highlight {
+    color: var(--accent);
+}
+
+/* ---------- 1. Buttons (same size everywhere) ---------- */
+/* Mobile: one column, every button full width */
+.button-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.button-row .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Light outline button for the dark band at the end */
+.btn-light {
+    background-color: transparent;
+    border-color: var(--bg);
+    color: var(--bg);
+}
+
+.btn-light:hover {
+    background-color: var(--bg);
+    border-color: var(--bg);
+    color: var(--text);
+}
+
+/* ---------- 2. Hero and two-column layouts ---------- */
+.about-hero {
+    padding: 4.5rem 0 4rem;
+}
+
+.about-hero h1 {
+    margin: 0 0 1rem;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+/* Real photos: same rounded corners as the grey placeholder */
+.about-photo {
+    width: 100%;
+    border-radius: 28px;
+    object-fit: cover;
+}
+
+/* ---------- 3. Concern tabs ---------- */
+.tabs-label {
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+}
+
+/* Mobile: one column of buttons, all the same size */
+.tab-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.tab-button {
+    min-height: 52px;
+    padding: 0 1rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* The selected tab */
+.tab-button.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Only the active panel is shown */
+.tab-panel {
+    display: none;
+    margin-top: 1rem;
+}
+
+.tab-panel.active {
+    display: block;
+    animation: fade-in 0.3s ease;
+}
+
+.tab-panel:hover {
+    transform: none;          /* no jump on hover, unlike the other cards */
+}
+
+.concern {
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-top: 0;
+}
+
+.tab-panel .btn {
+    margin-top: 0.5rem;
+}
+
+/* Single buttons are also full width on mobile */
+.tab-panel .btn,
+#read-more {
+    width: 100%;
+    justify-content: center;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 4. Meet Gina ---------- */
+/* Extra text hidden until "Read more" is clicked */
+.more-text {
+    display: none;
+}
+
+.more-text.open {
+    display: block;
+    animation: fade-in 0.3s ease;
+}
+
+#read-more {
+    margin-top: 0.5rem;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 1rem;
+}
+
+/* Credentials card (facts from her wikiHow profile) */
+.credentials {
+    border-left: 4px solid var(--accent);
+    background-color: var(--bg-soft);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+}
+
+.credentials-title {
+    font-weight: 800;
+    margin: 0 0 0.5rem;
+}
+
+.credentials ul {
+    margin: 0 0 0.75rem;
+    padding-left: 1.2rem;
+    color: var(--text-muted);
+}
+
+.credentials a {
+    font-weight: 700;
+}
+
+/* ---------- 5. Timeline ---------- */
+.timeline {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0 0 0 2rem;
+    border-left: 2px solid var(--border);
+}
+
+.timeline li {
+    position: relative;
+    padding-bottom: 2rem;
+}
+
+.timeline li:last-child {
+    padding-bottom: 0;
+}
+
+/* Orange dot on the line for each step */
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: calc(-2rem - 9px);
+    top: 0.3rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    border: 3px solid var(--bg-soft);
+}
+
+.timeline-tag {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+}
+
+.timeline h3 {
+    margin: 0.2rem 0 0.4rem;
+}
+
+.timeline p {
+    margin-bottom: 0;
+    color: var(--text-muted);
+    max-width: 560px;
+}
+
+/* ---------- 6. Value cards ---------- */
+.card h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+.value-card:hover {
+    border-color: var(--accent);
+}
+
+/* ---------- 7. Quote band ---------- */
+.quote-band {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    text-align: center;
+}
+
+.quote-band blockquote {
+    position: relative;
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+/* Big decorative quote mark behind the text */
+.quote-band blockquote::before {
+    content: "\201C";
+    position: absolute;
+    top: -3.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9rem;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.25;
+}
+
+.quote-band blockquote p {
+    position: relative;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+}
+
+.quote-band cite {
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* ---------- 8. FAQ ---------- */
+.faq-wrap {
+    max-width: 800px;
+}
+
+/* Filter buttons + "Expand all": one column on mobile */
+.faq-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.filter-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.filter-button,
+.expand-all {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-button:hover,
+.expand-all:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.filter-button.active {
+    background-color: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+.faq {
+    margin-top: 1.25rem;
+}
+
+.faq-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.75rem;
+}
+
+/* Hidden by the filter buttons */
+.faq-item.hidden {
+    display: none;
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-question:hover {
+    color: var(--accent);
+}
+
+.faq-icon {
+    font-size: 1.5rem;
+    color: var(--accent);
+    transition: transform 0.3s ease;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 1.25rem 1.1rem;
+    color: var(--text-muted);
+}
+
+.faq-answer p {
+    margin: 0;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+/* The + turns into an x when the answer is open */
+.faq-item.open .faq-icon {
+    transform: rotate(45deg);
+}
+
+/* ---------- 9. Call to action band ---------- */
+.cta-band {
+    background-color: var(--text);
+}
+
+.cta-band h2 {
+    color: var(--bg);
+    margin: 0;
+}
+
+/* ---------- 10. Desktop ---------- */
+@media (min-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+
+    /* Buttons side by side, all the same width */
+    .button-row {
+        flex-direction: row;
+    }
+
+    .button-row .btn,
+    .tab-panel .btn,
+    #read-more {
+        width: 170px;
+    }
+
+    .tab-panel .btn {
+        width: auto;
+    }
+
+    .tab-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .faq-tools {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .filter-buttons {
+        grid-template-columns: repeat(4, auto);
+    }
+
+    .cta-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .cta-inner .button-row {
+        margin-top: 0;
+    }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .tab-panel.active,
+    .more-text.open {
+        animation: none;
+    }
+}
