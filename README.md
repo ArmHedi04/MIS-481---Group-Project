@@ -10,7 +10,7 @@ Not the official website of the business.
 | Page | File | Owner | Interactive feature |
 | --- | --- | --- | --- |
 | Project overview + shared features | `index.html`, `js/main.js` | Nicolas | Dark mode, Tax Day countdown, scroll animations, sticky header, mobile menu, easter egg (JS) |
-| Home | `html/home.html` | Aarman | Animated stats counters (JS) |
+| Home | `html/home.html` | Armaan | Animated stats counters (JS) |
 | Services | `html/services.html` | Brendan | Fee estimator (JS) |
 | About | `html/about.html` | Carmen | Interactive FAQ (JS) |
 | Contact | `html/contact.html` | Leonardo | Appointment request form, demo mode (JS) |
@@ -20,7 +20,7 @@ Not the official website of the business.
 | Name | Role | Branch |
 | --- | --- | --- |
 | Nicolas | UX/UI Designer & Lead Front-End Developer | `nicolas-layout-base`, `nicolas-visual-design` |
-| Aarman | Project Manager & GitHub Coordinator | `name-home` |
+| Armaan | Project Manager & GitHub Coordinator | `name-home` |
 | Brendan | Business Analyst | `name-services` |
 | Carmen | Content, AI & Quality Specialist | `name-about` |
 | Leonardo | Front-End Developer | `name-contact` |
