@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <!-- Page owner: create css/home.css, then remove the comment marks around the next line -->
-    <!-- <link rel="stylesheet" href="../css/home.css"> -->
+    <link rel="stylesheet" href="../css/home.css">
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
@@ -38,34 +38,117 @@
         </div>
     </header>
 
-    <main class="container">
-        <!-- WIREFRAME: Aarman (Home) replaces each dashed box with real content.
-             Add class="reveal" to your sections and cards so they appear on scroll. -->
+    <main>
+        <!-- ===== HOME PAGE (owner: Armaan) =====
+             Text in the hero, stats and services sections comes from lovesaccounting.com and the About page -->
+
+        <!-- 1. Hero with a service picker -->
+        <section class="home-hero">
+            <div class="container home-grid">
+                <div class="reveal">
+                    <p class="eyebrow">Hillcrest, San Diego</p>
+                    <h1>Your books, handled by someone you know.</h1>
+                    <p class="lead">Bookkeeping, accounting, tax planning, payroll and HR, from one accountant who knows your business by name.</p>
+
+                    <!-- Sends the chosen service to services.html (no JavaScript needed) -->
+                    <form class="service-picker" action="services.html" method="get">
+                        <label for="service">What do you need help with?</label>
+                        <div class="picker-row">
+                            <select id="service" name="service">
+                                <option value="bookkeeping">Bookkeeping</option>
+                                <option value="accounting">Accounting</option>
+                                <option value="tax">Tax planning</option>
+                                <option value="payroll">Payroll &amp; HR</option>
+                                <option value="quickbooks">QuickBooks training</option>
+                            </select>
+                            <button class="btn" type="submit">See services</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- AI-generated image (Canva), same as the About page. Not a photo of the real business owner. -->
+                <img class="home-photo reveal" src="../resources/about-gina.jpg" alt="Accountant smiling at a cafe table with a notebook">
+            </div>
+        </section>
+
+        <!-- 2. Stats strip with animated counters (JS feature) -->
+        <section class="stats-section">
+            <div class="container">
+                <ul class="stats reveal">
+                    <li class="stat">
+                        <span class="stat-number" data-count="6">6</span>
+                        <span class="stat-label">Services under one roof</span>
+                    </li>
+                    <li class="stat">
+                        <span class="stat-number" data-count="1">1</span>
+                        <span class="stat-label">Dedicated accountant: Gina</span>
+                    </li>
+                    <li class="stat">
+                        <span class="stat-number" data-count="30">30</span>
+                        <span class="stat-label">Finance articles co-authored on wikiHow</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. Services preview -->
+        <section class="section-soft">
+            <div class="container">
+                <p class="eyebrow reveal">Our services</p>
+                <h2 class="reveal">Everything your books need.</h2>
+                <div class="card-grid services-grid">
+                    <article class="card service-card reveal">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>
+                        <h3>Bookkeeping</h3>
+                        <p>Clear, up-to-date books from a bookkeeper who also knows tax law.</p>
+                        <a href="services.html">Learn more <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                    <article class="card service-card reveal">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+                        <h3>Tax planning</h3>
+                        <p>Plan ahead so you pay what you owe, and not a dollar more.</p>
+                        <a href="services.html">Learn more <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                    <article class="card service-card reveal">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg>
+                        <h3>Payroll &amp; HR</h3>
+                        <p>Payroll run on time and San Diego HR laws kept in check for you.</p>
+                        <a href="services.html">Learn more <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                    <article class="card service-card reveal">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M8 11l2.5-2.5L13 11l3-3"/></svg>
+                        <h3>QuickBooks training</h3>
+                        <p>Learn to understand and manage your own books with confidence.</p>
+                        <a href="services.html">Learn more <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Intro video and "Small by design" -->
         <section>
-            <div class="wf reveal">
-                <p class="wf-owner">Aarman &middot; Home</p>
-                <h3>Hero (split layout)</h3>
-                <p>Left: big heading ("Your books, handled by someone you know."), one sentence, a select "What do you need help with?" and a button that goes to services.html. Right: a real photo with rounded corners that matches the text (fixes problem 1).</p>
+            <div class="container home-grid">
+                <!-- Videos from the business's YouTube channel. The original site has no single intro video. -->
+                <div class="video-frame reveal">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=UULiAVVDAesWiQUq04DaLqFg"
+                        title="Love's Accounting videos on YouTube" loading="lazy"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+                <div class="reveal">
+                    <p class="eyebrow">Small by design</p>
+                    <h2>Personal. Professional. Affordable.</h2>
+                    <p class="lead">Love&rsquo;s Accounting is a small practice on purpose. You always work with Gina, the same person who reads the IRS rules so you don&rsquo;t have to, and you never pay for more than you need.</p>
+                    <!-- Google Maps listing (address from the Contact page), opens in a new tab -->
+                    <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Love%27s+Accounting+1631+Cypress+Ave+San+Diego+CA+92103" target="_blank" rel="noopener">See us on Google <span aria-hidden="true">&nearr;</span></a>
+                </div>
             </div>
-            <div class="wf reveal">
-                <p class="wf-owner">Aarman &middot; Home &middot; JS FEATURE</p>
-                <h3>Stats strip with animated counters</h3>
-                <p>3 numbers in a bordered box with dividers (for example years in Hillcrest, 6 services, 1 dedicated accountant). JavaScript counts each number up from 0 when it appears on screen. Only real facts from the original site.</p>
-            </div>
-            <div class="wf reveal">
-                <p class="wf-owner">Aarman &middot; Home</p>
-                <h3>Services preview</h3>
-                <p>4 cards (class="card-grid" and class="card") on a soft background (class="section-soft"): Bookkeeping, Tax planning, Payroll &amp; HR, QuickBooks training. Each with an icon, one sentence and a link to services.html.</p>
-            </div>
-            <div class="wf reveal">
-                <p class="wf-owner">Aarman &middot; Home</p>
-                <h3>Intro video + "Small by design" (fixes problem 2)</h3>
-                <p>Left: the YouTube intro video EMBEDDED with an &lt;iframe&gt;, so visitors stay on the site. Right: "Personal. Professional. Affordable." and a short paragraph. Plus a button to the real Google Business listing with target="_blank".</p>
-            </div>
-            <div class="wf reveal">
-                <p class="wf-owner">Aarman &middot; Home</p>
-                <h3>Call to action band</h3>
-                <p>Orange band (background: var(--accent)) with "Ready when you are." and a button "Book a free consultation" to contact.html.</p>
+        </section>
+
+        <!-- 5. Call to action -->
+        <section class="home-cta">
+            <div class="container home-cta-inner reveal">
+                <h2>Ready when you are.</h2>
+                <a class="btn btn-on-accent" href="contact.html">Book a free consultation</a>
             </div>
         </section>
     </main>
@@ -83,6 +166,6 @@
 
     <script src="../js/main.js"></script>
     <!-- Page owner: create js/home.js, then remove the comment marks around the next line -->
-    <!-- <script src="../js/home.js"></script> -->
+    <script src="../js/home.js"></script>
 </body>
 </html>

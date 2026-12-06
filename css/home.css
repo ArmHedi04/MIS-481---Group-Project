@@ -1,0 +1,265 @@
+/* ==========================================================
+   home.css - styles only for html/home.html
+   Owner: Armaan
+   Only color variables are used, so the page works in dark mode.
+   Buttons: same size, one column on mobile (feedback from Project 1).
+   ========================================================== */
+
+/* ---------- 1. Hero and two-column layouts ---------- */
+.home-hero {
+    padding: 4.5rem 0 3rem;
+}
+
+.home-hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);   /* smaller than the global h1: it shares the row with a photo */
+    margin: 0 0 1rem;
+}
+
+/* Mobile: one column. Desktop: two (hero and video sections) */
+.home-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+/* Real photo: same rounded corners as the grey .photo placeholder */
+.home-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 28px;
+    object-fit: cover;
+}
+
+/* Service picker ("What do you need help with?") */
+.service-picker {
+    margin-top: 2rem;
+}
+
+.service-picker label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Mobile: select and button stacked, both full width */
+.picker-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Same look as the form fields on the Contact page */
+.service-picker select {
+    min-height: 52px;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.service-picker select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.service-picker .btn {
+    justify-content: center;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ---------- 2. Stats strip ---------- */
+.stats-section {
+    padding: 0 0 4rem;
+}
+
+/* One bordered box; dividers between the numbers */
+.stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1.75rem 1rem;
+    text-align: center;
+}
+
+/* Mobile: horizontal lines between the stacked numbers */
+.stat + .stat {
+    border-top: 1px solid var(--border);
+}
+
+.stat-number {
+    font-size: clamp(2.6rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ---------- 3. Services preview ---------- */
+.services-grid {
+    margin-top: 2rem;
+}
+
+/* Same card text style as the About page value cards */
+.card h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    border-color: var(--accent);
+}
+
+/* "Learn more" link stays at the bottom so all cards line up */
+.service-card a {
+    margin-top: auto;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.service-card a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 4. Intro video and "Small by design" ---------- */
+.video-frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--photo);
+}
+
+.video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.home-grid h2 {
+    margin: 0 0 1rem;
+}
+
+.home-grid .lead {
+    margin-bottom: 1.75rem;
+}
+
+/* Mobile: single buttons full width, like the About page */
+.home-grid .btn-outline {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ---------- 5. Call to action band ---------- */
+.home-cta {
+    background-color: var(--accent);
+    text-align: center;
+}
+
+.home-cta h2 {
+    color: var(--on-accent);
+    margin: 0 0 1.5rem;
+}
+
+/* Inverted button so it stands out on the orange band */
+.btn-on-accent {
+    width: 100%;
+    justify-content: center;
+    background-color: var(--on-accent);
+    border-color: var(--on-accent);
+    color: var(--accent);
+}
+
+.btn-on-accent:hover {
+    background-color: transparent;
+    border-color: var(--on-accent);
+    color: var(--on-accent);
+}
+
+/* ---------- 6. Tablet ---------- */
+@media (min-width: 700px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .picker-row {
+        flex-direction: row;
+    }
+
+    .service-picker select {
+        flex: 1;
+    }
+
+    /* Three numbers side by side, vertical dividers */
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat + .stat {
+        border-top: none;
+        border-left: 1px solid var(--border);
+    }
+}
+
+/* ---------- 7. Desktop ---------- */
+@media (min-width: 900px) {
+    .home-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .home-grid .btn-outline,
+    .btn-on-accent {
+        width: auto;
+    }
+
+    /* Heading left, button right, like the About page band */
+    .home-cta {
+        text-align: left;
+    }
+
+    .home-cta-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .home-cta h2 {
+        margin: 0;
+    }
+}
