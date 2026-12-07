@@ -9,8 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
-    <!-- Page owner: create css/contact.css, then remove the comment marks around the next line -->
-    <!-- <link rel="stylesheet" href="../css/contact.css"> -->
+    <link rel="stylesheet" href="../css/contact.css">
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
@@ -26,7 +25,7 @@
                 <li><a href="services.html">Services</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
-                <li><a href="contact.html" class="nav-cta">Book a call</a></li>
+                <li><a href="tel:+19145488509" class="nav-cta">Call us</a></li>
             </ul>
             <div class="header-actions">
                 <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
@@ -38,24 +37,132 @@
         </div>
     </header>
 
-    <main class="container">
-        <!-- WIREFRAME: Leonardo (Contact) replaces each dashed box with real content.
-             Add class="reveal" to your sections and cards so they appear on scroll. -->
-        <section>
-            <div class="wf reveal">
-                <p class="wf-owner">Leonardo &middot; Contact</p>
-                <h3>Contact details</h3>
-                <p>Phone, email, address area and hours, copied from the original site's Contact Us page (check them there).</p>
+    <main class="contact-page">
+        <section class="contact-hero">
+            <div class="container contact-hero-grid">
+                <div class="reveal">
+                    <p class="eyebrow">Contact Love's Accounting</p>
+                    <h1>Let's talk about your numbers.</h1>
+                    <p class="lead">Looking for bookkeeping, accounting, tax planning, payroll or QuickBooks support? Get in touch to discuss what your business needs.</p>
+                    <div class="contact-actions">
+                        <a class="btn" href="#appointment">Request an appointment</a>
+                        <a class="btn btn-outline" href="tel:+19145488509">Call 914-548-8509</a>
+                    </div>
+                </div>
+                <aside class="card contact-intro-card reveal">
+                    <p class="eyebrow">Small by design</p>
+                    <h2>Personal, professional, affordable.</h2>
+                    <p>Love's Accounting serves the Hillcrest community of San Diego. Call or email to ask about current availability.</p>
+                    <a href="https://www.google.com/maps?q=1631+Cypress+Ave,+San+Diego,+CA+92103" target="_blank" rel="noopener">Get directions <span aria-hidden="true">&rarr;</span></a>
+                </aside>
             </div>
-            <div class="wf reveal">
-                <p class="wf-owner">Leonardo &middot; Contact &middot; TECHNOLOGY ENHANCEMENT</p>
-                <h3>Appointment request form (demo mode)</h3>
-                <p>Fields: name, email, service (select), preferred date (input type="date"), message. JavaScript validates the fields and shows a confirmation message on the page. Nothing is sent or stored, and the page says so.</p>
+        </section>
+
+        <section class="contact-details section-soft" aria-labelledby="contact-details-title">
+            <div class="container">
+                <p class="eyebrow reveal">Get in touch</p>
+                <h2 id="contact-details-title" class="reveal">Contact details</h2>
+                <div class="contact-card-grid">
+                    <article class="card contact-method reveal">
+                        <p class="eyebrow">Call</p>
+                        <h3><a href="tel:+19145488509">914-548-8509</a></h3>
+                        <p>Call to discuss your questions or ask about availability.</p>
+                    </article>
+                    <article class="card contact-method reveal">
+                        <p class="eyebrow">Email</p>
+                        <h3><a href="mailto:BookkeepingGina@gmail.com">BookkeepingGina@gmail.com</a></h3>
+                        <p>Send a note about the accounting support you're looking for.</p>
+                    </article>
+                    <article class="card contact-method reveal">
+                        <p class="eyebrow">Visit</p>
+                        <h3>Hillcrest, San Diego</h3>
+                        <p>1631 Cypress Ave<br>San Diego, CA 92103</p>
+                    </article>
+                </div>
+                <div class="contact-hours card reveal" aria-labelledby="business-hours-title">
+                    <h3 id="business-hours-title">Business hours</h3>
+                    <dl class="hours-list">
+                        <div><dt>Monday</dt><dd>10:30 AM&ndash;4:00 PM</dd></div>
+                        <div><dt>Tuesday</dt><dd>10:30 AM&ndash;4:00 PM</dd></div>
+                        <div><dt>Wednesday</dt><dd>10:30 AM&ndash;4:00 PM</dd></div>
+                        <div><dt>Thursday</dt><dd>10:30 AM&ndash;4:00 PM</dd></div>
+                        <div><dt>Friday</dt><dd>10:30 AM&ndash;2:00 PM</dd></div>
+                        <div><dt>Saturday</dt><dd>Closed</dd></div>
+                        <div><dt>Sunday</dt><dd>Closed</dd></div>
+                    </dl>
+                </div>
             </div>
-            <div class="wf reveal">
-                <p class="wf-owner">Leonardo &middot; Contact</p>
-                <h3>Map</h3>
-                <p>Google Maps &lt;iframe&gt; of Hillcrest, San Diego.</p>
+        </section>
+
+        <section class="appointment-section" id="appointment" aria-labelledby="appointment-title">
+            <div class="container appointment-grid">
+                <div class="appointment-content">
+                    <p class="eyebrow reveal">Plan a conversation</p>
+                    <h2 id="appointment-title" class="reveal">Request an appointment</h2>
+                    <p class="lead reveal">Share a few details about what you need, and choose a date that works for you.</p>
+                    <form class="card appointment-form reveal" id="appointment-form">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="full-name">Full name</label>
+                                <input id="full-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="email">Email address</label>
+                                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="service">What can we help with?</label>
+                                <select id="service" name="service" required>
+                                    <option value="" selected disabled>Select a service</option>
+                                    <option value="bookkeeping">Bookkeeping</option>
+                                    <option value="accounting">Accounting</option>
+                                    <option value="tax-planning">Tax planning</option>
+                                    <option value="payroll-hr">Payroll &amp; human resources</option>
+                                    <option value="quickbooks">QuickBooks training</option>
+                                    <option value="other">Something else</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="preferred-date">Preferred date</label>
+                                <input id="preferred-date" name="preferred-date" type="date" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="message">Anything else we should know?</label>
+                            <textarea id="message" name="message" rows="5" maxlength="1000" required></textarea>
+                        </div>
+                        <p class="form-note">Demo only: this form does not send or store your information.</p>
+                        <button class="btn" type="submit">Show demo confirmation</button>
+                        <p class="form-status" id="appointment-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+                    </form>
+                </div>
+                <aside class="card appointment-note reveal">
+                    <p class="eyebrow">Please note</p>
+                    <h3>This is a classroom demo.</h3>
+                    <p>Your details are only used to show an on-page confirmation. They are not sent to Love's Accounting or saved by this page.</p>
+                    <p>For a real inquiry, call <a href="tel:+19145488509">914-548-8509</a> or email <a href="mailto:BookkeepingGina@gmail.com">BookkeepingGina@gmail.com</a>.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="contact-location section-soft" aria-labelledby="location-title">
+            <div class="container location-grid">
+                <div class="location-copy reveal">
+                    <p class="eyebrow">Find us in Hillcrest</p>
+                    <h2 id="location-title">Visit Love's Accounting</h2>
+                    <address>1631 Cypress Ave<br>San Diego, CA 92103</address>
+                    <a class="btn btn-outline" href="https://www.google.com/maps?q=1631+Cypress+Ave,+San+Diego,+CA+92103" target="_blank" rel="noopener">Open directions</a>
+                </div>
+                <div class="contact-map reveal">
+                    <iframe
+                        title="Map to Love's Accounting at 1631 Cypress Ave, San Diego, CA 92103"
+                        src="https://www.google.com/maps?q=1631+Cypress+Ave,+San+Diego,+CA+92103&amp;output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
             </div>
         </section>
     </main>
@@ -72,7 +179,6 @@
     </footer>
 
     <script src="../js/main.js"></script>
-    <!-- Page owner: create js/contact.js, then remove the comment marks around the next line -->
-    <!-- <script src="../js/contact.js"></script> -->
+    <script src="../js/contact.js"></script>
 </body>
 </html>

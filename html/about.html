@@ -26,7 +26,7 @@
                 <li><a href="services.html">Services</a></li>
                 <li><a href="about.html" class="active" aria-current="page">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="contact.html" class="nav-cta">Book a call</a></li>
+                <li><a href="tel:+19145488509" class="nav-cta">Call us</a></li>
             </ul>
             <div class="header-actions">
                 <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
@@ -42,15 +42,41 @@
         <!-- ===== ABOUT PAGE (owner: Carmen) =====
              Text in the concerns, Meet Gina, timeline and quote sections comes from lovesaccounting.com/about-us -->
 
-        <!-- 1. Hero with quick-jump buttons -->
-        <section class="about-hero">
+        <!-- 1. Meet Gina (first thing under the navigation bar), with a "Read more" button (JS feature) -->
+        <section class="gina-top" id="gina">
+            <div class="container about-grid">
+                <!-- Real photo of Gina D'Amore -->
+                <img class="about-photo gina-photo reveal" src="../resources/gina-damore.jpg" alt="Gina D'Amore, founder of Love's Accounting, smiling" width="1000" height="1250">
+                <div class="reveal">
+                    <p class="eyebrow">Meet Gina</p>
+                    <h2>I&rsquo;m Gina.</h2>
+                    <p>I do San Diego bookkeeping, tax planning, payroll and accounting. I&rsquo;m the one who&rsquo;ll read the IRS website like it&rsquo;s a romance novel, to make sure you&rsquo;re compliant, so if the IRS did ever shine a light into all your nooks and crannies, all they&rsquo;d see is their own reflection.</p>
+                    <div class="more-text" id="gina-more">
+                        <p>My business is San Diego bookkeeping, San Diego accounting, it&rsquo;s San Diego tax planning and it&rsquo;s San Diego human resources and San Diego payroll. Because no one does the numbers better and no one cares more about saving money than me.</p>
+                    </div>
+                    <div class="credentials">
+                        <p class="credentials-title">Gina D'Amore &middot; Financial Accountant</p>
+                        <ul>
+                            <li>Founder of Love's Accounting</li>
+                            <li>Bachelor's Degree in Economics, Manhattanville College</li>
+                            <li>Bookkeeping Certificate, MiraCosta College</li>
+                            <li>Featured co-author of 30 finance articles on wikiHow</li>
+                        </ul>
+                        <a href="https://www.wikihow.com/Author/Gina-DAmore" target="_blank" rel="noopener">See my wikiHow profile</a>
+                    </div>
+                    <button class="btn btn-outline" id="read-more" aria-expanded="false" aria-controls="gina-more">Read more</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Hero with quick-jump buttons -->
+        <section class="about-hero section-soft">
             <div class="container">
                 <div>
                     <p class="eyebrow">About us</p>
                     <h1>Small by <span class="highlight">design.</span></h1>
                     <p class="lead">Personal, professional, affordable accounting in Hillcrest, San Diego.</p>
                     <div class="button-row">
-                        <a class="btn btn-outline" href="#gina">Meet Gina</a>
                         <a class="btn btn-outline" href="#story">Our story</a>
                         <a class="btn btn-outline" href="#faq">FAQ</a>
                     </div>
@@ -58,8 +84,8 @@
             </div>
         </section>
 
-        <!-- 2. Client concerns: tabs, one concern visible at a time (JS feature) -->
-        <section class="section-soft">
+        <!-- 3. Client concerns: tabs, one concern visible at a time (JS feature) -->
+        <section>
             <div class="container">
                 <p class="eyebrow reveal">Sound familiar?</p>
                 <h2 class="reveal">You run a successful business, but&hellip;</h2>
@@ -86,33 +112,6 @@
                     <p class="concern">And the thought of having to plough through the hundreds of individual HR laws of San Diego one by one &ndash; just to make sure you&rsquo;re on the right side of the fence &ndash; frankly makes you sweat.</p>
                     <p><strong>How we help:</strong> payroll and HR compliance handled for you, so you stay on the right side of the fence.</p>
                     <a class="btn" href="services.html">See payroll &amp; HR</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Meet Gina, with a "Read more" button (JS feature) -->
-        <section id="gina">
-            <div class="container about-grid">
-                <!-- AI-generated image (Canva). Not a photo of the real business owner. -->
-                <img class="about-photo reveal" src="../resources/about-gina.jpg" alt="Woman smiling at a cafe table with a notebook">
-                <div class="reveal">
-                    <p class="eyebrow">Meet Gina</p>
-                    <h2>I&rsquo;m Gina.</h2>
-                    <p>I do San Diego bookkeeping, tax planning, payroll and accounting. I&rsquo;m the one who&rsquo;ll read the IRS website like it&rsquo;s a romance novel, to make sure you&rsquo;re compliant, so if the IRS did ever shine a light into all your nooks and crannies, all they&rsquo;d see is their own reflection.</p>
-                    <div class="more-text" id="gina-more">
-                        <p>My business is San Diego bookkeeping, San Diego accounting, it&rsquo;s San Diego tax planning and it&rsquo;s San Diego human resources and San Diego payroll. Because no one does the numbers better and no one cares more about saving money than me.</p>
-                    </div>
-                    <div class="credentials">
-                        <p class="credentials-title">Gina D'Amore &middot; Financial Accountant</p>
-                        <ul>
-                            <li>Founder of Love's Accounting</li>
-                            <li>Bachelor's Degree in Economics, Manhattanville College</li>
-                            <li>Bookkeeping Certificate, MiraCosta College</li>
-                            <li>Featured co-author of 30 finance articles on wikiHow</li>
-                        </ul>
-                        <a href="https://www.wikihow.com/Author/Gina-DAmore" target="_blank" rel="noopener">See my wikiHow profile</a>
-                    </div>
-                    <button class="btn btn-outline" id="read-more" aria-expanded="false" aria-controls="gina-more">Read more</button>
                 </div>
             </div>
         </section>
