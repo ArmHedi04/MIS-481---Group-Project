@@ -17,13 +17,18 @@
     --text: #1a1a1a;
     --text-muted: #5c5c5c;
     --border: #e7e5e0;
-    --accent: #c2410c;        /* burnt orange: buttons, links, details */
-    --accent-dark: #9a3412;
+    --accent: #450f5c;        /* deep purple, rgb(69, 15, 92): buttons, links, details */
+    --accent-dark: #6a2389;   /* hover shade (lighter, so the change is visible) */
     --on-accent: #ffffff;     /* text on top of the accent color */
+    --accent-soft: #f3e8f8;   /* pale purple: hover backgrounds */
+    --open: #15803d;          /* open/closed badge in the header */
+    --open-soft: #ecfdf3;
+    --closed: #b42318;
+    --closed-soft: #fef3f2;
     --photo: #e9e4dc;         /* photo placeholders */
     --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
 
-    /* Footer colors (Carmen): charcoal, like the Tax Day bar */
+    /* Footer colors (Carmen): charcoal */
     --footer-bg: #1a1a1a;
     --footer-text: #ffffff;
     --footer-muted: #c9c9c9;
@@ -116,24 +121,7 @@ section {
     min-height: 320px;
 }
 
-/* ---------- 3. Tax Day bar, header and navigation ---------- */
-.tax-bar {
-    background-color: var(--text);
-    color: var(--bg);
-    font-size: 0.9rem;
-    text-align: center;
-    padding: 0.5rem 0;
-}
-
-.tax-bar p {
-    margin: 0;
-}
-
-.tax-bar a {
-    color: #fdba74;           /* light orange: readable on the dark bar */
-    font-weight: 600;
-}
-
+/* ---------- 3. Header and navigation ---------- */
 .site-header {
     position: sticky;         /* stays at the top while you scroll */
     top: 0;
@@ -160,16 +148,10 @@ section {
     text-decoration: none;
 }
 
-.logo-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: var(--accent);
-    color: var(--on-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
+.logo-img {
+    display: block;
+    height: 52px;             /* smaller on phones so the buttons fit on the same row */
+    width: auto;
 }
 
 .header-actions {
@@ -197,6 +179,86 @@ section {
 
 .icon-sun {
     display: none;            /* only shown in dark mode */
+}
+
+/* Open / closed badge (main.js sets "is-open" or "is-closed") */
+.hours-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 44px;
+    padding: 0 0.85rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.hours-status[hidden] {
+    display: none;            /* stays hidden if JavaScript is off */
+}
+
+.hours-status.is-open {
+    color: var(--open);
+    background-color: var(--open-soft);
+}
+
+.hours-status.is-closed {
+    color: var(--closed);
+    background-color: var(--closed-soft);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* The green dot gently pulses while open */
+.hours-status.is-open .status-dot {
+    animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+    50%      { box-shadow: 0 0 0 4px transparent; }
+}
+
+/* Small phones: tighter logo and badge so everything fits on one row */
+@media (max-width: 420px) {
+    .logo-img {
+        height: 42px;
+    }
+
+    .header-actions {
+        gap: 0.4rem;
+    }
+
+    .hours-status {
+        gap: 0.35rem;
+        padding: 0 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .menu-toggle {
+        padding: 0 0.65rem;
+    }
+}
+
+/* Text only screen readers hear */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* Mobile: links hidden until "Menu" is clicked.
@@ -228,12 +290,20 @@ section {
     font-weight: 600;
     text-decoration: none;
     text-align: center;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-links a:hover,
+.nav-links a:focus-visible,
 .nav-links a.active {
     color: var(--accent);
     border-color: var(--accent);
+}
+
+/* Hover: soft purple background (phone menu) */
+.nav-links a:not(.nav-cta):hover,
+.nav-links a:not(.nav-cta):focus-visible {
+    background-color: var(--accent-soft);
 }
 
 .nav-links a.nav-cta {
@@ -302,7 +372,7 @@ section {
 }
 
 /* ---------- 6. Footer ----------
-   Redesign by Carmen: charcoal footer (same color as the Tax Day bar),
+   Redesign by Carmen: charcoal footer,
    bigger text, logo mark, link buttons with icons and a copyright line.
    Only CSS: the footer HTML on the 5 pages stays the same. */
 .site-footer {
@@ -333,7 +403,7 @@ section {
     margin-bottom: 0.4rem;
 }
 
-/* Round orange "L", the same logo mark as in the header */
+/* Round purple "L" logo mark in the footer */
 .site-footer strong::before {
     content: "L";
     display: flex;
@@ -450,8 +520,8 @@ section {
         display: none;
     }
 
-    .logo {
-        font-size: 1.2rem;
+    .logo-img {
+        height: 64px;
     }
 
     .header-actions {
@@ -479,14 +549,48 @@ section {
         text-align: left;
     }
 
+    /* Hover: a purple underline grows out from the center.
+       It stays under the page you are on. */
+    .nav-links a:not(.nav-cta) {
+        position: relative;
+        padding: 0.35rem 0;
+    }
+
+    .nav-links a:not(.nav-cta):hover,
+    .nav-links a:not(.nav-cta):focus-visible {
+        background-color: transparent;
+    }
+
+    .nav-links a:not(.nav-cta)::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background-color: var(--accent);
+        transform: scaleX(0);
+        transition: transform 0.25s ease;
+    }
+
+    .nav-links a:not(.nav-cta):hover::after,
+    .nav-links a:not(.nav-cta):focus-visible::after,
+    .nav-links a.active::after {
+        transform: scaleX(1);
+    }
+
     .nav-links a.nav-cta {
         padding: 0.7rem 1.3rem;
         border-radius: var(--radius-sm);
     }
 
-    .nav-links a.nav-cta:hover {
+    .nav-links a.nav-cta:hover,
+    .nav-links a.nav-cta:focus-visible {
         background-color: var(--accent-dark);
+        border-color: var(--accent-dark);
         color: var(--on-accent);
+        transform: translateY(-2px);   /* small lift */
     }
 
     .card-grid {
@@ -519,17 +623,25 @@ body.dark {
     --text: #f2f2f2;
     --text-muted: #a8a8a8;
     --border: #333333;
-    --accent: #fb923c;        /* lighter orange: readable on dark */
-    --accent-dark: #fdba74;
+    --accent: #c99be0;        /* lighter purple: readable on dark */
+    --accent-dark: #dcbcec;
     --on-accent: #1a1a1a;
+    --accent-soft: rgba(201, 155, 224, 0.14);
+    --open: #4ade80;
+    --open-soft: rgba(74, 222, 128, 0.12);
+    --closed: #f87171;
+    --closed-soft: rgba(248, 113, 113, 0.12);
     --photo: #2a2724;
     --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     --footer-bg: #0a0a0a;     /* a bit darker than the dark page */
     --footer-line: #2e2e2e;
 }
 
-body.dark .tax-bar a {
-    color: #c2410c;           /* the bar is light in dark mode */
+/* The logo has a white background, so show it on a white tile in dark mode */
+body.dark .logo-img {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 4px 8px;
 }
 
 body.dark .icon-sun {
@@ -561,6 +673,21 @@ body.dark .icon-moon {
         opacity: 1;
         transform: none;
         transition: none;
+    }
+
+    .hours-status.is-open .status-dot {
+        animation: none;
+    }
+
+    /* Nav hover still changes color, without movement */
+    .nav-links a,
+    .nav-links a::after {
+        transition: none;
+    }
+
+    .nav-links a.nav-cta:hover,
+    .nav-links a.nav-cta:focus-visible {
+        transform: none;
     }
 }
 

@@ -29,6 +29,7 @@
     aspect-ratio: 4 / 3;
     border-radius: 28px;
     object-fit: cover;
+    object-position: center 20%;
 }
 
 /* Service picker ("What do you need help with?") */
@@ -191,7 +192,7 @@
     margin: 0 0 1.5rem;
 }
 
-/* Inverted button so it stands out on the orange band */
+/* Inverted button so it stands out on the purple band */
 .btn-on-accent {
     width: 100%;
     justify-content: center;

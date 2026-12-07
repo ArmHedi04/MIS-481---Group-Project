@@ -22,28 +22,112 @@ function toggleMenu() {
     menuButton.setAttribute("aria-expanded", isOpen);
 }
 
-// ---------- 2. Tax Day countdown ----------
-// Shows how many days are left until April 15 in the top bar.
-const taxText = document.querySelector("#tax-text");
+// ---------- 2. Open / closed status ----------
+// The badge next to the dark mode button shows "Open" or "Closed",
+// using the business hours from the Contact page in San Diego time.
+// When closed, the "Call me" button becomes "Email me".
+// Each day is [opening, closing] in minutes after midnight, or null if closed.
+// If the hours change, update this list AND the Contact page.
+const businessHours = [
+    null,           // Sunday: closed
+    [630, 960],     // Monday: 10:30 AM - 4:00 PM
+    [630, 960],     // Tuesday
+    [630, 960],     // Wednesday
+    [630, 960],     // Thursday
+    [630, 840],     // Friday: 10:30 AM - 2:00 PM
+    null            // Saturday: closed
+];
+const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const businessEmail = "BookkeepingGina@gmail.com";
+const businessPhone = "tel:+19145488509";
 
-if (taxText) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);               // ignore the time of day
+const statusBadge = document.querySelector("#hours-status");
+const contactButton = document.querySelector(".nav-cta");
 
-    let taxDay = new Date(today.getFullYear(), 3, 15);   // months start at 0: 3 = April
-    if (today > taxDay) {
-        taxDay = new Date(today.getFullYear() + 1, 3, 15); // already passed: next year
+// Current day (0-6) and minutes after midnight in San Diego,
+// so the badge is right for visitors in any time zone.
+function getSanDiegoTime() {
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles",
+        weekday: "short",
+        hour: "numeric",
+        minute: "numeric",
+        hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    const value = {};
+    for (let part of parts) {
+        value[part.type] = part.value;
+    }
+    const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(value.weekday);
+    return { day: day, minutes: Number(value.hour) * 60 + Number(value.minute) };
+}
+
+// 960 -> "4:00 PM"
+function formatTime(minutes) {
+    const hour24 = Math.floor(minutes / 60);
+    const minute = String(minutes % 60).padStart(2, "0");
+    const suffix = hour24 < 12 ? "AM" : "PM";
+    const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+    return hour12 + ":" + minute + " " + suffix;
+}
+
+// Finds the next opening time, e.g. "opens Monday at 10:30 AM"
+function nextOpening(now) {
+    for (let i = 0; i < 8; i++) {
+        const day = (now.day + i) % 7;
+        const hours = businessHours[day];
+        if (hours === null) {
+            continue;
+        }
+        if (i === 0 && now.minutes >= hours[0]) {
+            continue;                        // today's opening already passed
+        }
+        let when = dayNames[day];
+        if (i === 0) {
+            when = "today";
+        } else if (i === 1) {
+            when = "tomorrow";
+        }
+        return "opens " + when + " at " + formatTime(hours[0]);
+    }
+    return "";
+}
+
+function updateOpenStatus() {
+    const now = getSanDiegoTime();
+    const hours = businessHours[now.day];
+    const isOpen = hours !== null && now.minutes >= hours[0] && now.minutes < hours[1];
+
+    let detail;
+    if (isOpen) {
+        detail = "Open now, closes at " + formatTime(hours[1]) + " (San Diego time)";
+    } else {
+        detail = "Closed now, " + nextOpening(now) + " (San Diego time)";
     }
 
-    const msPerDay = 1000 * 60 * 60 * 24;
-    const daysLeft = Math.round((taxDay - today) / msPerDay);
+    if (statusBadge) {
+        statusBadge.hidden = false;
+        statusBadge.classList.toggle("is-open", isOpen);
+        statusBadge.classList.toggle("is-closed", !isOpen);
+        statusBadge.querySelector(".status-label").textContent = isOpen ? "Open" : "Closed";
+        statusBadge.querySelector(".status-detail").textContent = ": " + detail;
+        statusBadge.title = detail;          // tooltip on hover
+    }
 
-    if (daysLeft === 0) {
-        taxText.textContent = "Tax Day is today.";
-    } else {
-        taxText.textContent = "Tax Day is in " + daysLeft + " days.";
+    if (contactButton) {
+        if (isOpen) {
+            contactButton.textContent = "Call me";
+            contactButton.href = businessPhone;
+        } else {
+            contactButton.textContent = "Email me";
+            contactButton.href = "mailto:" + businessEmail + "?subject=" + encodeURIComponent("Question for Love's Accounting");
+        }
     }
 }
+
+updateOpenStatus();
+setInterval(updateOpenStatus, 60 * 1000);    // check again every minute
 
 // ---------- 3. Header on scroll ----------
 // When the page moves down more than 20px, the header gets the class "scrolled".

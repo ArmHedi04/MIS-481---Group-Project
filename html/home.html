@@ -14,25 +14,28 @@
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
-    <div class="tax-bar">
-        <p class="container"><span id="tax-text">Tax Day is April 15.</span> <a href="contact.html">Plan ahead with us</a></p>
-    </div>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="logo" href="home.html"><span class="logo-mark" aria-hidden="true">L</span>Love's Accounting</a>
+            <a class="logo" href="home.html"><img class="logo-img" src="../resources/la_logo.png" alt="Love's Accounting" width="402" height="193"></a>
             <ul class="nav-links" id="main-nav">
                 <li><a href="../index.html">Project</a></li>
                 <li><a href="home.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="services.html">Services</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="tel:+19145488509" class="nav-cta">Call us</a></li>
+                <li><a href="tel:+19145488509" class="nav-cta">Call me</a></li>
             </ul>
             <div class="header-actions">
                 <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
                     <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                     <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
                 </button>
+                <!-- Open / closed status. main.js fills it in from the business hours. -->
+                <span class="hours-status" id="hours-status" role="status" hidden>
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="status-label">Open</span>
+                    <span class="visually-hidden status-detail"></span>
+                </span>
                 <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
             </div>
         </div>
@@ -65,8 +68,8 @@
                         </div>
                     </form>
                 </div>
-                <!-- AI-generated image (Canva), same as the About page. Not a photo of the real business owner. -->
-                <img class="home-photo reveal" src="../resources/about-gina.jpg" alt="Accountant smiling at a cafe table with a notebook">
+                <!-- Real photo of Gina D'Amore (the About page uses gina-damore.jpg). -->
+                <img class="home-photo reveal" src="../resources/alternate_gina.png" alt="Gina D'Amore, founder of Love's Accounting, laughing" width="888" height="846">
             </div>
         </section>
 
@@ -93,7 +96,7 @@
         <!-- 3. Services preview -->
         <section class="section-soft">
             <div class="container">
-                <p class="eyebrow reveal">Our services</p>
+                <p class="eyebrow reveal">My services</p>
                 <h2 class="reveal">Everything your books need.</h2>
                 <div class="card-grid services-grid">
                     <article class="card service-card reveal">
@@ -127,10 +130,10 @@
         <!-- 4. Intro video and "Small by design" -->
         <section>
             <div class="container home-grid">
-                <!-- Videos from the business's YouTube channel. The original site has no single intro video. -->
+                <!-- Love's Accounting on CBS 8, from the business's YouTube channel. -->
                 <div class="video-frame reveal">
-                    <iframe src="https://www.youtube.com/embed/videoseries?list=UULiAVVDAesWiQUq04DaLqFg"
-                        title="Love's Accounting videos on YouTube" loading="lazy"
+                    <iframe src="https://www.youtube.com/embed/erzmVvDyK-4"
+                        title="Love's Accounting on CBS 8" loading="lazy"
                         allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen></iframe>
                 </div>
@@ -139,7 +142,7 @@
                     <h2>Personal. Professional. Affordable.</h2>
                     <p class="lead">Love&rsquo;s Accounting is a small practice on purpose. You always work with Gina, the same person who reads the IRS rules so you don&rsquo;t have to, and you never pay for more than you need.</p>
                     <!-- Google Maps listing (address from the Contact page), opens in a new tab -->
-                    <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Love%27s+Accounting+1631+Cypress+Ave+San+Diego+CA+92103" target="_blank" rel="noopener">See us on Google <span aria-hidden="true">&nearr;</span></a>
+                    <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Love%27s+Accounting+1631+Cypress+Ave+San+Diego+CA+92103" target="_blank" rel="noopener">See me on Google <span aria-hidden="true">&nearr;</span></a>
                 </div>
             </div>
         </section>

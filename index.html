@@ -13,25 +13,28 @@
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
-    <div class="tax-bar">
-        <p class="container"><span id="tax-text">Tax Day is April 15.</span> <a href="html/contact.html">Plan ahead with us</a></p>
-    </div>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="logo" href="html/home.html"><span class="logo-mark" aria-hidden="true">L</span>Love's Accounting</a>
+            <a class="logo" href="html/home.html"><img class="logo-img" src="resources/la_logo.png" alt="Love's Accounting" width="402" height="193"></a>
             <ul class="nav-links" id="main-nav">
                 <li><a href="index.html" class="active" aria-current="page">Project</a></li>
                 <li><a href="html/home.html">Home</a></li>
                 <li><a href="html/services.html">Services</a></li>
                 <li><a href="html/about.html">About</a></li>
                 <li><a href="html/contact.html">Contact</a></li>
-                <li><a href="tel:+19145488509" class="nav-cta">Call us</a></li>
+                <li><a href="tel:+19145488509" class="nav-cta">Call me</a></li>
             </ul>
             <div class="header-actions">
                 <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
                     <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                     <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
                 </button>
+                <!-- Open / closed status. main.js fills it in from the business hours. -->
+                <span class="hours-status" id="hours-status" role="status" hidden>
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="status-label">Open</span>
+                    <span class="visually-hidden status-detail"></span>
+                </span>
                 <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
             </div>
         </div>
@@ -100,7 +103,6 @@
                 <h2 class="reveal">What's new in the redesign</h2>
                 <ul class="feature-list">
                     <li class="reveal"><strong>Responsive design</strong> with a one-column mobile menu</li>
-                    <li class="reveal"><strong>Tax Day countdown</strong> in the top bar of every page</li>
                     <li class="reveal"><strong>Dark mode</strong> that remembers your choice</li>
                     <li class="reveal"><strong>Scroll animations</strong>: sections appear as you scroll</li>
                     <li class="reveal"><strong>Animated stats</strong> on the Home page</li>

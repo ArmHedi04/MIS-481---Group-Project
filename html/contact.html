@@ -13,55 +13,38 @@
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
-    <div class="tax-bar">
-        <p class="container"><span id="tax-text">Tax Day is April 15.</span> <a href="contact.html">Plan ahead with us</a></p>
-    </div>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="logo" href="home.html"><span class="logo-mark" aria-hidden="true">L</span>Love's Accounting</a>
+            <a class="logo" href="home.html"><img class="logo-img" src="../resources/la_logo.png" alt="Love's Accounting" width="402" height="193"></a>
             <ul class="nav-links" id="main-nav">
                 <li><a href="../index.html">Project</a></li>
                 <li><a href="home.html">Home</a></li>
                 <li><a href="services.html">Services</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
-                <li><a href="tel:+19145488509" class="nav-cta">Call us</a></li>
+                <li><a href="tel:+19145488509" class="nav-cta">Call me</a></li>
             </ul>
             <div class="header-actions">
                 <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
                     <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                     <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
                 </button>
+                <!-- Open / closed status. main.js fills it in from the business hours. -->
+                <span class="hours-status" id="hours-status" role="status" hidden>
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="status-label">Open</span>
+                    <span class="visually-hidden status-detail"></span>
+                </span>
                 <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
             </div>
         </div>
     </header>
 
     <main class="contact-page">
-        <section class="contact-hero">
-            <div class="container contact-hero-grid">
-                <div class="reveal">
-                    <p class="eyebrow">Contact Love's Accounting</p>
-                    <h1>Let's talk about your numbers.</h1>
-                    <p class="lead">Looking for bookkeeping, accounting, tax planning, payroll or QuickBooks support? Get in touch to discuss what your business needs.</p>
-                    <div class="contact-actions">
-                        <a class="btn" href="#appointment">Request an appointment</a>
-                        <a class="btn btn-outline" href="tel:+19145488509">Call 914-548-8509</a>
-                    </div>
-                </div>
-                <aside class="card contact-intro-card reveal">
-                    <p class="eyebrow">Small by design</p>
-                    <h2>Personal, professional, affordable.</h2>
-                    <p>Love's Accounting serves the Hillcrest community of San Diego. Call or email to ask about current availability.</p>
-                    <a href="https://www.google.com/maps?q=1631+Cypress+Ave,+San+Diego,+CA+92103" target="_blank" rel="noopener">Get directions <span aria-hidden="true">&rarr;</span></a>
-                </aside>
-            </div>
-        </section>
-
         <section class="contact-details section-soft" aria-labelledby="contact-details-title">
             <div class="container">
                 <p class="eyebrow reveal">Get in touch</p>
-                <h2 id="contact-details-title" class="reveal">Contact details</h2>
+                <h1 id="contact-details-title" class="reveal">Contact details</h1>
                 <div class="contact-card-grid">
                     <article class="card contact-method reveal">
                         <p class="eyebrow">Call</p>
@@ -81,6 +64,7 @@
                 </div>
                 <div class="contact-hours card reveal" aria-labelledby="business-hours-title">
                     <h3 id="business-hours-title">Business hours</h3>
+                    <!-- If these hours change, also update businessHours in js/main.js (open/closed badge). -->
                     <dl class="hours-list">
                         <div><dt>Monday</dt><dd>10:30 AM&ndash;4:00 PM</dd></div>
                         <div><dt>Tuesday</dt><dd>10:30 AM&ndash;4:00 PM</dd></div>
@@ -113,7 +97,7 @@
                         </div>
                         <div class="form-row">
                             <div class="form-field">
-                                <label for="service">What can we help with?</label>
+                                <label for="service">What can I help with?</label>
                                 <select id="service" name="service" required>
                                     <option value="" selected disabled>Select a service</option>
                                     <option value="bookkeeping">Bookkeeping</option>
@@ -130,7 +114,7 @@
                             </div>
                         </div>
                         <div class="form-field">
-                            <label for="message">Anything else we should know?</label>
+                            <label for="message">Anything else I should know?</label>
                             <textarea id="message" name="message" rows="5" maxlength="1000" required></textarea>
                         </div>
                         <p class="form-note">Demo only: this form does not send or store your information.</p>
@@ -150,7 +134,7 @@
         <section class="contact-location section-soft" aria-labelledby="location-title">
             <div class="container location-grid">
                 <div class="location-copy reveal">
-                    <p class="eyebrow">Find us in Hillcrest</p>
+                    <p class="eyebrow">Find me in Hillcrest</p>
                     <h2 id="location-title">Visit Love's Accounting</h2>
                     <address>1631 Cypress Ave<br>San Diego, CA 92103</address>
                     <a class="btn btn-outline" href="https://www.google.com/maps?q=1631+Cypress+Ave,+San+Diego,+CA+92103" target="_blank" rel="noopener">Open directions</a>
