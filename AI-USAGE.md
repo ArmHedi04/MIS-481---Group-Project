@@ -35,3 +35,17 @@ Each team member logs the AI assistance they used for their part of the project.
 | 2026-12-02 | Nicolas compared 4 home styles made with AI and the team picked style B; AI helped turn it into the shared CSS. |
 | 2026-12-02 | AI helped write the Tax Day countdown, sticky header, dark mode, scroll animations and the 1040 easter egg; Nicolas tested them on desktop and mobile. |
 | 2026-12-06 | AI helped add the missing services.css, an email menu (Gmail/Outlook/copy) and clean up the Contact form layout. |
+
+## Armaan – Home page and site-wide changes
+
+| Date | AI assistance |
+| --- | --- |
+| 2026-12-05 | Armaan planned the home page layout and animated stats counters to highlight the business's experience. (`armaan-home-changes`). |
+| 2026-12-06 | Armaan replaced the placeholder with a real photo of Gina, then chose an alternate photo that fit the layout better and removed the unused image. |
+| 2026-12-06 | Armaan picked Gina's free consultation video, then switched to her CBS 8 segment for the home page, then asked how to embedd them. |
+| 2026-12-06 | Armaan asked how to replace the text logo with the real Love's Accounting logo. |
+| 2026-12-06 | Armaan changed  all hints of the accent color from orange to deep purple rgb(69, 15, 92), with AI assistance. |
+| 2026-12-06 | Armaan rewrote the site in Gina's first-person voice, with AI assistance. |
+| 2026-12-06 | Armaan removed the Tax Day bar from all pages and asked how to add hover effects to the navigation links. |
+| 2026-12-06 | Armaan set the Contact page to open at the Contact details section, with AI assistance. |
+| 2026-12-06 | Armaan designed an open/closed badge that switches "Call me" to "Email me" outside business hours, and asked how to implement it. |
