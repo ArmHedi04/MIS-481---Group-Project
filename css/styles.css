@@ -734,3 +734,49 @@ body.dark .icon-moon {
         display: none;
     }
 }
+/* ---------- 13. Email menu ----------
+   main.js shows this box under any email link ("Email me"). */
+.email-menu {
+    position: fixed;
+    z-index: 70;
+    width: 260px;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.email-menu[hidden] {
+    display: none;
+}
+
+.email-menu-title {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.email-menu a,
+.email-menu button {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.75rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.email-menu a:hover,
+.email-menu button:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+}

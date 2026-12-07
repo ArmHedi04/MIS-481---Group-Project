@@ -245,3 +245,83 @@ function showToast(message) {
         toast.remove();
     }, 5000);
 }
+
+// ---------- 7. Email menu ----------
+// "mailto:" links only work if the computer has an email app set up.
+// So any email link (like "Email me") opens a small menu instead:
+// Gmail or Outlook in a new tab with the address already filled in,
+// the computer's email app, or copy the address.
+const emailMenu = document.createElement("div");
+emailMenu.className = "email-menu";
+emailMenu.hidden = true;
+emailMenu.setAttribute("role", "dialog");
+emailMenu.setAttribute("aria-label", "Choose how to send an email");
+document.body.appendChild(emailMenu);
+
+function buildEmailMenu(address, subject) {
+    const to = encodeURIComponent(address);
+    const su = encodeURIComponent(subject);
+    const gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + su;
+    const outlook = "https://outlook.office.com/mail/deeplink/compose?to=" + to + "&subject=" + su;
+    const app = "mailto:" + address + "?subject=" + su;
+
+    emailMenu.innerHTML =
+        '<p class="email-menu-title">Email ' + address + '</p>' +
+        '<a href="' + gmail + '" target="_blank" rel="noopener">Write in Gmail</a>' +
+        '<a href="' + outlook + '" target="_blank" rel="noopener">Write in Outlook</a>' +
+        '<a href="' + app + '" class="email-direct">Use my email app</a>' +
+        '<button type="button" class="email-copy">Copy address</button>';
+
+    // Copy the address to the clipboard and confirm on the button
+    const copyButton = emailMenu.querySelector(".email-copy");
+    copyButton.addEventListener("click", function () {
+        navigator.clipboard.writeText(address).then(function () {
+            copyButton.textContent = "Copied!";
+        });
+    });
+}
+
+function openEmailMenu(link) {
+    // The address is what comes after "mailto:" and before "?"
+    const address = link.href.replace("mailto:", "").split("?")[0];
+    buildEmailMenu(address, "Question for Love's Accounting");
+
+    // Place the menu just under the link that was clicked
+    const box = link.getBoundingClientRect();
+    emailMenu.hidden = false;
+    const menuWidth = emailMenu.offsetWidth;
+    let left = box.right - menuWidth;                        // align right edges
+    left = Math.max(12, Math.min(left, window.innerWidth - menuWidth - 12));
+    emailMenu.style.top = box.bottom + 8 + "px";
+    emailMenu.style.left = left + "px";
+    emailMenu.querySelector("a").focus();
+}
+
+function closeEmailMenu() {
+    emailMenu.hidden = true;
+}
+
+document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href^="mailto:"]');
+
+    // A mailto link outside the menu: show the menu instead of opening the app
+    if (link && !link.classList.contains("email-direct")) {
+        event.preventDefault();
+        openEmailMenu(link);
+        return;
+    }
+
+    // Click anywhere else (or on an option): close the menu
+    if (!emailMenu.contains(event.target) || event.target.tagName === "A") {
+        closeEmailMenu();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeEmailMenu();
+    }
+});
+
+// The menu is placed for one scroll position: close it when the page moves
+window.addEventListener("scroll", closeEmailMenu);
