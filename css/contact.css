@@ -130,10 +130,6 @@
     color: var(--text);
 }
 
-.appointment-note h3 {
-    margin-top: 0;
-}
-
 .location-copy address {
     margin: 1rem 0 1.5rem;
     color: var(--text-muted);
@@ -183,12 +179,20 @@
 
 @media (min-width: 900px) {
     .appointment-grid {
-        grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
-        gap: 3rem;
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 860px;           /* the form fills the space on its own */
     }
 
     .location-grid {
         grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
         gap: 3rem;
     }
+}
+
+/* Submit button: normal size, aligned left (buttons don't inherit the font by default) */
+.appointment-form .btn {
+    justify-self: start;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
 }
