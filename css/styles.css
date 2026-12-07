@@ -17,8 +17,8 @@
     --text: #1a1a1a;
     --text-muted: #5c5c5c;
     --border: #e7e5e0;
-    --accent: #c2410c;        /* burnt orange: buttons, links, details */
-    --accent-dark: #9a3412;
+    --accent: #450f5c;        /* deep purple, rgb(69, 15, 92): buttons, links, details */
+    --accent-dark: #6a2389;   /* hover shade (lighter, so the change is visible) */
     --on-accent: #ffffff;     /* text on top of the accent color */
     --photo: #e9e4dc;         /* photo placeholders */
     --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
@@ -130,7 +130,7 @@ section {
 }
 
 .tax-bar a {
-    color: #fdba74;           /* light orange: readable on the dark bar */
+    color: #d8b4ea;           /* light purple: readable on the dark bar */
     font-weight: 600;
 }
 
@@ -327,7 +327,7 @@ section {
     margin-bottom: 0.4rem;
 }
 
-/* Round orange "L", the same logo mark as in the header */
+/* Round purple "L" logo mark in the footer */
 .site-footer strong::before {
     content: "L";
     display: flex;
@@ -513,8 +513,8 @@ body.dark {
     --text: #f2f2f2;
     --text-muted: #a8a8a8;
     --border: #333333;
-    --accent: #fb923c;        /* lighter orange: readable on dark */
-    --accent-dark: #fdba74;
+    --accent: #c99be0;        /* lighter purple: readable on dark */
+    --accent-dark: #dcbcec;
     --on-accent: #1a1a1a;
     --photo: #2a2724;
     --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
@@ -523,7 +523,7 @@ body.dark {
 }
 
 body.dark .tax-bar a {
-    color: #c2410c;           /* the bar is light in dark mode */
+    color: #450f5c;           /* the bar is light in dark mode */
 }
 
 /* The logo has a white background, so show it on a white tile in dark mode */

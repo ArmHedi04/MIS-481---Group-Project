@@ -218,7 +218,7 @@ html {
     padding-bottom: 0;
 }
 
-/* Orange dot on the line for each step */
+/* Purple dot on the line for each step */
 .timeline li::before {
     content: "";
     position: absolute;
