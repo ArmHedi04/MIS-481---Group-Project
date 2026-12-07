@@ -1,61 +1,90 @@
 # MIS-481---Group-Project
 
-Restructuring This Website -> https://www.lovesaccounting.com
+Academic redesign concept for **Love's Accounting**, an independent accounting practice in Hillcrest, San Diego.
+MIS 481 (E-Business), Project 2, San Diego State University, Fall 2026.
 
-Academic redesign concept for **Love's Accounting** (Hillcrest, San Diego). MIS 481, Project 2, Fall 2026.
-Not the official website of the business.
+**This is not the official website of the business and it is not affiliated with it.**
+Forms work in demo mode only: nothing is sent or stored.
 
-## Sitemap
+- Original website: https://www.lovesaccounting.com
+- Our redesign (Netlify): [ADD NETLIFY URL]
 
-| Page | File | Owner | Interactive feature |
+## Problems we found and how we fixed them
+
+| Problem on the original site | Our fix |
+| --- | --- |
+| Images don't match the content they go with | Every section uses a visual that matches it, including real photos of Gina |
+| Links go to the wrong place (generic Google page, YouTube video replaces the site) | The Google button points to the real listing, the video is embedded on the Home page and external links open in a new tab |
+| Weak navigation and color scheme | A simple 4-page menu that works on mobile, one accent color (deep purple), clear typography and dark mode |
+
+## Pages
+
+| Page | File | Owner | Interactive features (JavaScript) |
 | --- | --- | --- | --- |
-| Project overview + shared features | `index.html`, `js/main.js` | Nicolas | Dark mode, Tax Day countdown, scroll animations, sticky header, mobile menu, easter egg (JS) |
-| Home | `html/home.html` | Armaan | Animated stats counters (JS) |
-| Services | `html/services.html` | Brendan | Fee estimator (JS) |
-| About | `html/about.html` | Carmen | Interactive FAQ (JS) |
-| Contact | `html/contact.html` | Leonardo | Appointment request form, demo mode (JS) |
+| Project overview | `index.html` | Nicolas | Shared features below |
+| Home | `html/home.html` | Armaan | Animated stats counters, embedded intro video |
+| Services | `html/services.html` | Brendan | Fee estimator (illustrative prices) |
+| About | `html/about.html` | Carmen | Concern tabs, "Read more" for Meet Gina, FAQ filters and "Expand all" |
+| Contact | `html/contact.html` | Leonardo | Appointment request form with validation (demo mode), business hours, map |
 
-## Team roles
+## Shared features (every page)
 
-| Name | Role | Branch |
+| Feature | Where | Built by |
 | --- | --- | --- |
-| Nicolas | UX/UI Designer & Lead Front-End Developer | `nicolas-layout-base`, `nicolas-visual-design` |
-| Armaan | Project Manager & GitHub Coordinator | `name-home` |
-| Brendan | Business Analyst | `name-services` |
-| Carmen | Content, AI & Quality Specialist | `name-about` |
-| Leonardo | Front-End Developer | `name-contact` |
+| Design system: Manrope font, color variables, buttons, cards | `css/styles.css` | Nicolas |
+| Mobile menu: one column, all links the same size | `js/main.js` | Nicolas |
+| Tax Day countdown bar at the top of every page | `js/main.js` | Nicolas |
+| Header that shrinks and gets a shadow on scroll | `js/main.js` | Nicolas |
+| Dark mode that remembers the choice | `js/main.js` | Nicolas |
+| Scroll animations (`class="reveal"`) | `js/main.js` | Nicolas |
+| Email menu: Gmail, Outlook, email app or copy address | `js/main.js` | Nicolas |
+| Easter egg: type 1040 on any page | `js/main.js` | Nicolas |
+| Open/closed badge; header button switches between "Call me" and "Email me" | `js/main.js` | Armaan |
+| Logo, purple accent and first-person voice for Gina | all pages | Armaan |
+| Footer redesign | all pages | Carmen |
 
-## Team rules (to avoid merge conflicts)
+## Team
 
-1. Never work directly on `main`. Work on your own branch and open a pull request.
-2. Only edit your own files:
-   - your page in `html/` (only inside `<main>`),
-   - your own `css/your-page.css` and `js/your-page.js`.
-3. Do not edit the shared files: `css/styles.css`, `js/main.js`, the header and the footer.
-   If you need a change there, ask Nicolas.
-4. Use the shared classes: `container`, `section-soft`, `card-grid`, `card`, `card-icon`,
-   `btn`, `btn-outline`, `eyebrow`, `lead`, `photo`.
-5. **Colors: always use the variables** (`var(--text)`, `var(--text-muted)`, `var(--accent)`,
-   `var(--surface)`, `var(--border)`, `var(--bg-soft)`). Never write a color like `#333` by hand:
-   dark mode only works if your page uses the variables.
-6. **Scroll animations:** add `class="reveal"` to any section or card and it will appear on scroll.
-7. Delete the dashed wireframe boxes (`class="wf"`) on your page as you replace them with real content.
-8. Commit small and often, with clear messages in English (e.g. `Add FAQ questions to about page`).
-9. Log any AI help in `AI-USAGE.md`.
+| Name | Role | Branches |
+| --- | --- | --- |
+| Nicolas | UX/UI Designer & Lead Front-End Developer | `nicolas-layout-base`, `nicolas-visual-design`, `nicolas-final-touches` |
+| Armaan | Project Manager & GitHub Coordinator | `armaan-home-changes`, `armaan-overall-changes` |
+| Brendan | Business Analyst | `brendan-services` |
+| Carmen | Content, AI & Quality Specialist | `carmen-about`, `carmen-footer`, `carmen-header-call`, `carmen-about-gina` |
+| Leonardo | Front-End Developer | `leonardo-contact` |
 
-## Daily Git workflow
+How we used AI is documented in [`AI-USAGE.md`](AI-USAGE.md).
 
-```bash
-# Before you start working
-git checkout main
-git pull origin main
-git checkout your-branch
-git merge main
+## Folder structure
 
-# After each small piece of work
-git add your-files
-git commit -m "Describe what you changed"
-git push
+```
+index.html        Project overview page (opens first on Netlify)
+html/             The 4 business pages
+css/styles.css    Shared design system and header/footer styles
+css/<page>.css    Styles for one page
+js/main.js        Shared features
+js/<page>.js      Features for one page
+resources/        Logo and photos
 ```
 
-When your page is done, open a pull request from your branch into `main` on GitHub.
+## Run it locally
+
+Open the folder in VS Code and click **Go Live** (Live Server extension).
+Opening the files directly (`file:///...`) works, but the YouTube video will not play that way.
+
+## Working rules
+
+1. Never work on `main`: create a branch, commit small and often, and open a pull request.
+2. Edit only your own page files. Changes to `styles.css`, `main.js`, the header or the footer: tell the team first.
+3. Use the color variables (`var(--text)`, `var(--accent)`...), never hard-coded colors, so dark mode keeps working.
+4. Log AI help in `AI-USAGE.md`.
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b yourname-change
+# edit, then:
+git add your-files
+git commit -m "Describe what you changed"
+git push -u origin yourname-change
+```
