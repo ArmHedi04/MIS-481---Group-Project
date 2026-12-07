@@ -196,3 +196,8 @@
     font-weight: 700;
     cursor: pointer;
 }
+
+/* The countdown bar links here: leave room so the sticky header doesn't cover the heading */
+#appointment-title {
+    scroll-margin-top: 150px;
+}

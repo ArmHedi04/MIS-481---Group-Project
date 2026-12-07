@@ -129,6 +129,37 @@ function updateOpenStatus() {
 updateOpenStatus();
 setInterval(updateOpenStatus, 60 * 1000);    // check again every minute
 
+// ---------- 2b. Tax deadline countdown ----------
+// The purple bar at the top says how many days are left until April 15
+// (San Diego date). After April 15 it counts down to next year's deadline.
+const taxCountdownText = document.querySelector("#tax-countdown-text");
+
+function updateTaxCountdown() {
+    // Today's date in San Diego, e.g. "2026-12-06"
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+    const parts = today.split("-").map(Number);
+    const todayUTC = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+
+    let deadline = Date.UTC(parts[0], 3, 15);          // month 3 = April
+    if (todayUTC > deadline) {
+        deadline = Date.UTC(parts[0] + 1, 3, 15);      // this year's deadline passed
+    }
+
+    const days = Math.round((deadline - todayUTC) / (24 * 60 * 60 * 1000));
+    if (days === 0) {
+        taxCountdownText.textContent = "Taxes are due today";
+    } else if (days === 1) {
+        taxCountdownText.textContent = "Taxes are due in 1 day";
+    } else {
+        taxCountdownText.textContent = "Taxes are due in " + days + " days";
+    }
+}
+
+if (taxCountdownText) {
+    updateTaxCountdown();
+    setInterval(updateTaxCountdown, 60 * 60 * 1000);    // check again every hour
+}
+
 // ---------- 3. Header on scroll ----------
 // When the page moves down more than 20px, the header gets the class "scrolled".
 const siteHeader = document.querySelector(".site-header");
