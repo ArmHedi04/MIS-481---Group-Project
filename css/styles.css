@@ -160,16 +160,10 @@ section {
     text-decoration: none;
 }
 
-.logo-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: var(--accent);
-    color: var(--on-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
+.logo-img {
+    display: block;
+    height: 52px;             /* smaller on phones so the buttons fit on the same row */
+    width: auto;
 }
 
 .header-actions {
@@ -450,8 +444,8 @@ section {
         display: none;
     }
 
-    .logo {
-        font-size: 1.2rem;
+    .logo-img {
+        height: 64px;
     }
 
     .header-actions {
@@ -530,6 +524,13 @@ body.dark {
 
 body.dark .tax-bar a {
     color: #c2410c;           /* the bar is light in dark mode */
+}
+
+/* The logo has a white background, so show it on a white tile in dark mode */
+body.dark .logo-img {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 4px 8px;
 }
 
 body.dark .icon-sun {
