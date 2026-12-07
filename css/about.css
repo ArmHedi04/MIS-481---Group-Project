@@ -72,6 +72,17 @@ html {
     object-fit: cover;
 }
 
+/* Meet Gina at the top of the page, with a large photo */
+.gina-top {
+    padding-top: 3.5rem;
+}
+
+.gina-photo {
+    height: auto;
+    max-height: 640px;
+    object-position: center top;
+}
+
 /* ---------- 3. Concern tabs ---------- */
 .tabs-label {
     font-weight: 700;
