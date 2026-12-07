@@ -130,6 +130,30 @@ section {
     border-bottom: 1px solid var(--border);
 }
 
+/* Tax deadline countdown: thin purple bar above the header buttons */
+.tax-countdown {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.tax-countdown p {
+    margin: 0 auto;
+    padding: 0.45rem 0;
+}
+
+.tax-countdown a {
+    color: var(--on-accent);
+    text-decoration: underline;
+}
+
+.tax-countdown a:hover,
+.tax-countdown a:focus-visible {
+    text-decoration: none;
+}
+
 .header-inner {
     display: flex;
     align-items: center;
