@@ -264,3 +264,36 @@
         margin: 0;
     }
 }
+
+/* LinkedIn logo in its own section: purple line above it, footer's purple line below */
+.linkedin-section {
+    border-top: 4px solid var(--accent);
+    padding: 2.5rem 0;
+}
+
+.linkedin-section .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;                    /* space between the social media logos */
+}
+
+.linkedin-section a {
+    display: inline-flex;
+    color: #0a66c2;                 /* LinkedIn brand blue */
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.linkedin-section .youtube-icon {
+    color: #ff0000;                 /* YouTube brand red */
+}
+
+.linkedin-section .facebook-icon {
+    color: #1877f2;                 /* Facebook brand blue */
+}
+
+.linkedin-section a:hover,
+.linkedin-section a:focus-visible {
+    transform: scale(1.1);
+    opacity: 0.85;
+}
