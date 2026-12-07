@@ -23,7 +23,7 @@
     --photo: #e9e4dc;         /* photo placeholders */
     --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
 
-    /* Footer colors (Carmen): charcoal, like the Tax Day bar */
+    /* Footer colors (Carmen): charcoal */
     --footer-bg: #1a1a1a;
     --footer-text: #ffffff;
     --footer-muted: #c9c9c9;
@@ -116,24 +116,7 @@ section {
     min-height: 320px;
 }
 
-/* ---------- 3. Tax Day bar, header and navigation ---------- */
-.tax-bar {
-    background-color: var(--text);
-    color: var(--bg);
-    font-size: 0.9rem;
-    text-align: center;
-    padding: 0.5rem 0;
-}
-
-.tax-bar p {
-    margin: 0;
-}
-
-.tax-bar a {
-    color: #d8b4ea;           /* light purple: readable on the dark bar */
-    font-weight: 600;
-}
-
+/* ---------- 3. Header and navigation ---------- */
 .site-header {
     position: sticky;         /* stays at the top while you scroll */
     top: 0;
@@ -296,7 +279,7 @@ section {
 }
 
 /* ---------- 6. Footer ----------
-   Redesign by Carmen: charcoal footer (same color as the Tax Day bar),
+   Redesign by Carmen: charcoal footer,
    bigger text, logo mark, link buttons with icons and a copyright line.
    Only CSS: the footer HTML on the 5 pages stays the same. */
 .site-footer {
@@ -520,10 +503,6 @@ body.dark {
     --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     --footer-bg: #0a0a0a;     /* a bit darker than the dark page */
     --footer-line: #2e2e2e;
-}
-
-body.dark .tax-bar a {
-    color: #450f5c;           /* the bar is light in dark mode */
 }
 
 /* The logo has a white background, so show it on a white tile in dark mode */

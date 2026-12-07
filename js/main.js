@@ -22,29 +22,6 @@ function toggleMenu() {
     menuButton.setAttribute("aria-expanded", isOpen);
 }
 
-// ---------- 2. Tax Day countdown ----------
-// Shows how many days are left until April 15 in the top bar.
-const taxText = document.querySelector("#tax-text");
-
-if (taxText) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);               // ignore the time of day
-
-    let taxDay = new Date(today.getFullYear(), 3, 15);   // months start at 0: 3 = April
-    if (today > taxDay) {
-        taxDay = new Date(today.getFullYear() + 1, 3, 15); // already passed: next year
-    }
-
-    const msPerDay = 1000 * 60 * 60 * 24;
-    const daysLeft = Math.round((taxDay - today) / msPerDay);
-
-    if (daysLeft === 0) {
-        taxText.textContent = "Tax Day is today.";
-    } else {
-        taxText.textContent = "Tax Day is in " + daysLeft + " days.";
-    }
-}
-
 // ---------- 3. Header on scroll ----------
 // When the page moves down more than 20px, the header gets the class "scrolled".
 const siteHeader = document.querySelector(".site-header");
