@@ -26,3 +26,12 @@ Each team member logs the AI assistance they used for their part of the project.
 | 2026-12-04 | Carmen changed the header call-to-action to a direct call link so it differs from the Contact link; AI helped implement it. |
 | 2026-12-06 | Carmen decided to move Meet Gina to the top of the About page and replace the AI-generated image with a real photo of Gina; AI helped look for options (her YouTube channel and wikiHow profile) and applied the layout changes. |
 | 2026-12-06 | Carmen provided the final high-resolution photo of Gina; AI resized it for the web and adjusted the section backgrounds and the hero buttons. |
+
+## Nicolas – Wireframe, design system and shared features
+
+| Date | AI assistance |
+| --- | --- |
+| 2026-12-02 | Nicolas planned the roles and sitemap; AI helped build the wireframe, folder structure, shared header/footer and mobile menu. |
+| 2026-12-02 | Nicolas compared 4 home styles made with AI and the team picked style B; AI helped turn it into the shared CSS. |
+| 2026-12-02 | AI helped write the Tax Day countdown, sticky header, dark mode, scroll animations and the 1040 easter egg; Nicolas tested them on desktop and mobile. |
+| 2026-12-06 | AI helped add the missing services.css, an email menu (Gmail/Outlook/copy) and clean up the Contact form layout. |
