@@ -40,12 +40,12 @@ Each team member logs the AI assistance they used for their part of the project.
 
 | Date | AI assistance |
 | --- | --- |
-| 2026-12-05 | Armaan planned the home page layout and animated stats counters to highlight the business's experience, and built them with AI assistance (`armaan-home-changes`). |
-| 2026-12-06 | Armaan replaced the placeholder with a real photo of Gina, then chose an alternate photo that fit the layout better and removed the unused image, with AI assistance. |
-| 2026-12-06 | Armaan picked Gina's free consultation video, then switched to her CBS 8 segment for the home page, embedding them with AI assistance. |
-| 2026-12-06 | Armaan replaced the text logo with the real Love's Accounting logo, with AI assistance. |
-| 2026-12-06 | Armaan changed the accent color from orange to deep purple rgb(69, 15, 92), with AI assistance. |
+| 2026-12-05 | Armaan planned the home page layout and animated stats counters to highlight the business's experience. (`armaan-home-changes`). |
+| 2026-12-06 | Armaan replaced the placeholder with a real photo of Gina, then chose an alternate photo that fit the layout better and removed the unused image. |
+| 2026-12-06 | Armaan picked Gina's free consultation video, then switched to her CBS 8 segment for the home page, then asked how to embedd them. |
+| 2026-12-06 | Armaan asked how to replace the text logo with the real Love's Accounting logo. |
+| 2026-12-06 | Armaan changed  all hints of the accent color from orange to deep purple rgb(69, 15, 92), with AI assistance. |
 | 2026-12-06 | Armaan rewrote the site in Gina's first-person voice, with AI assistance. |
-| 2026-12-06 | Armaan removed the Tax Day bar from all pages and added hover effects to the navigation links, with AI assistance. |
+| 2026-12-06 | Armaan removed the Tax Day bar from all pages and asked how to add hover effects to the navigation links. |
 | 2026-12-06 | Armaan set the Contact page to open at the Contact details section, with AI assistance. |
-| 2026-12-06 | Armaan designed an open/closed badge that switches "Call me" to "Email me" outside business hours, and implemented it with AI assistance. |
+| 2026-12-06 | Armaan designed an open/closed badge that switches "Call me" to "Email me" outside business hours, and asked how to implement it. |
