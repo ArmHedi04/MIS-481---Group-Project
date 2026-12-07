@@ -9,8 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
-    <!-- Page owner: create css/services.css, then remove the comment marks around the next line -->
-    <!-- <link rel="stylesheet" href="../css/services.css"> -->
+    <link rel="stylesheet" href="../css/services.css">
 </head>
 <body>
     <!-- ===== SHARED HEADER (owner: Nicolas). Same on all 5 pages. ===== -->
@@ -38,24 +37,150 @@
         </div>
     </header>
 
-    <main class="container">
-        <!-- WIREFRAME: Brendan (Services) replaces each dashed box with real content.
-             Add class="reveal" to your sections and cards so they appear on scroll. -->
-        <section>
-            <div class="wf reveal">
-                <p class="wf-owner">Brendan &middot; Services</p>
-                <h3>Page intro</h3>
-                <p>Heading "Our services" and 1 to 2 sentences. Replaces the original site's 9 separate menu pages with one clear page.</p>
+    <main>
+        <!-- ===== SERVICES PAGE (owner: Brendan) =====
+             One page that replaces the original site's 9 separate service menu pages.
+             Service text follows the original site and the wording used on the Home and About pages. -->
+
+        <!-- 1. Page intro -->
+        <section class="services-hero">
+            <div class="container reveal">
+                <p class="eyebrow">Our services</p>
+                <h1>Six services. One accountant.</h1>
+                <p class="lead">Everything Love&rsquo;s Accounting offers, on one page instead of nine. See who each service is for, what is included, and get a rough idea of the monthly cost.</p>
+                <div class="services-actions">
+                    <a class="btn" href="#estimator">Estimate your fee</a>
+                    <a class="btn btn-outline" href="contact.html">Book a free consultation</a>
+                </div>
             </div>
-            <div class="wf reveal">
-                <p class="wf-owner">Brendan &middot; Services</p>
-                <h3>Service cards with icons</h3>
-                <p>One card per service: Bookkeeping, Accounting (incl. trust accounting), Tax planning, Payroll &amp; HR, QuickBooks training, Financial reporting &amp; analysis. Icon + who it is for + what is included.</p>
+        </section>
+
+        <!-- 2. Service cards: icon + who it is for + what is included -->
+        <section class="section-soft" id="services">
+            <div class="container">
+                <p class="eyebrow reveal">What we do</p>
+                <h2 class="reveal">Pick what your business needs.</h2>
+                <div class="card-grid service-list">
+
+                    <article class="card service-detail reveal" id="bookkeeping">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>
+                        <h3>Bookkeeping</h3>
+                        <p class="service-for"><strong>For:</strong> owners who want clear numbers without doing the data entry themselves.</p>
+                        <ul class="included">
+                            <li>Income and expenses recorded every month</li>
+                            <li>Bank and credit card accounts reconciled</li>
+                            <li>A bookkeeper who also knows tax law</li>
+                        </ul>
+                        <a class="estimate-link" href="#estimator" data-service="bookkeeping">Estimate this service <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+
+                    <article class="card service-detail reveal" id="accounting">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h4"/></svg>
+                        <h3>Accounting</h3>
+                        <p class="service-for"><strong>For:</strong> growing businesses, and professionals who hold money for clients and need trust accounting.</p>
+                        <ul class="included">
+                            <li>Month-end and year-end closing</li>
+                            <li>Trust accounts kept separate and reconciled</li>
+                            <li>Accurate records that follow IRS rules</li>
+                        </ul>
+                        <a class="estimate-link" href="#estimator" data-service="accounting">Estimate this service <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+
+                    <article class="card service-detail reveal" id="tax">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+                        <h3>Tax planning</h3>
+                        <p class="service-for"><strong>For:</strong> anyone who doesn&rsquo;t want to pay more tax than necessary.</p>
+                        <ul class="included">
+                            <li>Planning before the year ends, not in April</li>
+                            <li>Help with estimated quarterly payments</li>
+                            <li>You pay what you owe, and not a dollar more</li>
+                        </ul>
+                        <a class="estimate-link" href="#estimator" data-service="tax">Estimate this service <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+
+                    <article class="card service-detail reveal" id="payroll">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg>
+                        <h3>Payroll &amp; HR</h3>
+                        <p class="service-for"><strong>For:</strong> employers with staff in San Diego.</p>
+                        <ul class="included">
+                            <li>Payroll run on time, every time</li>
+                            <li>Payroll tax filings handled for you</li>
+                            <li>San Diego and California HR laws kept in check</li>
+                        </ul>
+                        <a class="estimate-link" href="#estimator" data-service="payroll">Estimate this service <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+
+                    <article class="card service-detail reveal" id="quickbooks">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M8 11l2.5-2.5L13 11l3-3"/></svg>
+                        <h3>QuickBooks training</h3>
+                        <p class="service-for"><strong>For:</strong> owners who use QuickBooks and want to manage their own books with confidence.</p>
+                        <ul class="included">
+                            <li>One-on-one sessions at your own pace</li>
+                            <li>Setting up your company file the right way</li>
+                            <li>Reading the reports you will actually use</li>
+                        </ul>
+                        <a class="estimate-link" href="#estimator" data-service="quickbooks">Estimate this service <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+
+                    <article class="card service-detail reveal" id="reporting">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/></svg>
+                        <h3>Financial reporting &amp; analysis</h3>
+                        <p class="service-for"><strong>For:</strong> owners making big decisions, like hiring, a loan or a new location.</p>
+                        <ul class="included">
+                            <li>Profit and loss, balance sheet and cash flow</li>
+                            <li>A plain-language review of what the numbers mean</li>
+                            <li>Reports ready to share with a bank or partner</li>
+                        </ul>
+                        <a class="estimate-link" href="#estimator" data-service="reporting">Estimate this service <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+
+                </div>
             </div>
-            <div class="wf reveal">
-                <p class="wf-owner">Brendan &middot; Services &middot; JS FEATURE 1</p>
-                <h3>Fee estimator (interactive)</h3>
-                <p>Form: choose a service (select) + number of monthly transactions (number input) &rarr; JavaScript shows an estimated monthly price. Label it clearly: "Illustrative prices for this academic demo, not a real quote".</p>
+        </section>
+
+        <!-- 3. Fee estimator (JS feature). Prices are made up for this class demo. -->
+        <section id="estimator">
+            <div class="container">
+                <p class="eyebrow reveal">Fee estimator</p>
+                <h2 class="reveal">What would it cost?</h2>
+                <p class="lead reveal">Choose a service and tell us how busy your month is. The estimate updates as you type.</p>
+
+                <div class="estimator card reveal">
+                    <form class="estimator-form" id="estimator-form">
+                        <div class="form-field">
+                            <label for="est-service">Service</label>
+                            <select id="est-service" name="service">
+                                <option value="bookkeeping">Bookkeeping</option>
+                                <option value="accounting">Accounting (incl. trust accounting)</option>
+                                <option value="tax">Tax planning</option>
+                                <option value="payroll">Payroll &amp; HR</option>
+                                <option value="quickbooks">QuickBooks training</option>
+                                <option value="reporting">Financial reporting &amp; analysis</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="est-amount" id="est-amount-label">Monthly transactions</label>
+                            <input id="est-amount" name="amount" type="number" min="0" max="2000" step="1" value="100" inputmode="numeric">
+                            <p class="field-hint" id="est-hint">Every sale, purchase or payment counts as one transaction.</p>
+                        </div>
+                    </form>
+
+                    <div class="estimate-result" aria-live="polite">
+                        <p class="estimate-label">Estimated monthly price</p>
+                        <p class="estimate-price"><span id="est-price">$250</span><span class="per-month">/month</span></p>
+                        <p class="estimate-breakdown" id="est-breakdown">Base fee $150 + 100 transactions &times; $1.00</p>
+                        <p class="estimate-note">Illustrative prices for this academic demo, not a real quote.</p>
+                        <a class="btn" href="contact.html">Ask for a real quote</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Call to action -->
+        <section class="services-cta">
+            <div class="container services-cta-inner reveal">
+                <h2>Not sure which one you need?</h2>
+                <a class="btn btn-on-accent" href="contact.html">Book a free consultation</a>
             </div>
         </section>
     </main>
@@ -72,7 +197,6 @@
     </footer>
 
     <script src="../js/main.js"></script>
-    <!-- Page owner: create js/services.js, then remove the comment marks around the next line -->
-    <!-- <script src="../js/services.js"></script> -->
+    <script src="../js/services.js"></script>
 </body>
 </html>
