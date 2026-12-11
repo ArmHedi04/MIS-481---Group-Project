@@ -34,6 +34,14 @@ html {
 .button-row .btn {
     width: 100%;
     justify-content: center;
+    white-space: nowrap;      /* keep each label on one line */
+}
+
+/* <button> elements do not inherit the font by default */
+button.btn {
+    font-family: var(--font);
+    font-size: 1rem;
+    cursor: pointer;
 }
 
 /* Light outline button for the dark band at the end */
@@ -409,6 +417,39 @@ html {
     transform: rotate(45deg);
 }
 
+/* ---------- 8b. FAQ search box ---------- */
+.faq-search {
+    margin-top: 2rem;
+}
+
+.faq-search label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.faq-search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 1rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+}
+
+.faq-search input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.faq-empty {
+    margin-top: 1.25rem;
+    color: var(--text-muted);
+}
+
 /* ---------- 9. Call to action band ---------- */
 .cta-band {
     background-color: var(--text);
@@ -434,7 +475,7 @@ html {
     .button-row .btn,
     .tab-panel .btn,
     #read-more {
-        width: 170px;
+        width: 210px;
     }
 
     .tab-panel .btn {

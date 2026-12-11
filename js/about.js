@@ -4,7 +4,7 @@
 // about.js - interactive features of html/about.html
 // Owner: Carmen
 // 1. Concern tabs   2. Read more   3. FAQ open/close
-// 4. FAQ filter     5. Expand all
+// 4. FAQ filter and search   5. Expand all
 // ==========================================================
 
 // ---------- 1. Concern tabs ----------
@@ -72,33 +72,55 @@ function toggleAnswer(event) {
     button.setAttribute("aria-expanded", isOpen);
 }
 
-// ---------- 4. FAQ filter buttons ----------
-// Each question has data-category; "all" shows every question.
+// ---------- 4. FAQ filter buttons and search ----------
+// Each question has data-category. A question is shown only if it matches
+// the chosen filter ("all" matches everything) AND the words typed in the search box.
 const filterButtons = document.querySelectorAll(".filter-button");
+const searchInput = document.querySelector("#faq-search");
+const emptyMessage = document.querySelector("#faq-empty");
+let currentFilter = "all";
 
 for (let button of filterButtons) {
-    button.addEventListener("click", filterQuestions);
+    button.addEventListener("click", function () {
+        currentFilter = button.dataset.filter;
+
+        // Highlight only the clicked filter button
+        for (let other of filterButtons) {
+            other.classList.remove("active");
+            other.setAttribute("aria-pressed", "false");
+        }
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        showMatchingQuestions();
+    });
 }
 
-function filterQuestions(event) {
-    const clicked = event.currentTarget;
-    const filter = clicked.dataset.filter;
+// "input" runs every time a letter is typed or deleted
+if (searchInput) {
+    searchInput.addEventListener("input", showMatchingQuestions);
+}
 
-    // Highlight only the clicked filter button
-    for (let button of filterButtons) {
-        button.classList.remove("active");
-        button.setAttribute("aria-pressed", "false");
-    }
-    clicked.classList.add("active");
-    clicked.setAttribute("aria-pressed", "true");
+function showMatchingQuestions() {
+    // Lower case so "Tax" and "tax" count as the same word
+    const searchText = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    let visibleCount = 0;
 
-    // Hide the questions that do not match
     for (let item of faqItems) {
-        if (filter === "all" || item.dataset.category === filter) {
+        const matchesFilter = currentFilter === "all" || item.dataset.category === currentFilter;
+        const matchesSearch = item.textContent.toLowerCase().includes(searchText);
+
+        if (matchesFilter && matchesSearch) {
             item.classList.remove("hidden");
+            visibleCount++;
         } else {
             item.classList.add("hidden");
         }
+    }
+
+    // Show "No questions match" when nothing is left
+    if (emptyMessage) {
+        emptyMessage.hidden = visibleCount > 0;
     }
 }
 

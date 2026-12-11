@@ -112,7 +112,7 @@
                 </div>
                 <div class="tab-panel card" id="tab-tax" role="tabpanel">
                     <p class="concern">You don&rsquo;t want to pay more tax than is necessary, but you don&rsquo;t know who or even how much it will cost to ask.</p>
-                    <p><strong>How I help:</strong> tax planning is where Gina started. She plans ahead with you, so you pay what you owe and not more.</p>
+                    <p><strong>How I help:</strong> tax planning is where I started. I plan ahead with you, so you pay what you owe and not more.</p>
                     <a class="btn" href="services.html">See tax planning</a>
                 </div>
                 <div class="tab-panel card" id="tab-hr" role="tabpanel">
@@ -188,11 +188,16 @@
             </div>
         </section>
 
-        <!-- 7. Interactive FAQ with filter buttons (JS feature) -->
+        <!-- 7. Interactive FAQ with search and filter buttons (JS feature) -->
         <section class="section-soft" id="faq">
             <div class="container faq-wrap">
                 <p class="eyebrow reveal">FAQ</p>
                 <h2 class="reveal">Frequently asked questions</h2>
+
+                <div class="faq-search reveal">
+                    <label for="faq-search">Search the questions</label>
+                    <input id="faq-search" type="search" placeholder="Try &quot;tax&quot; or &quot;QuickBooks&quot;" autocomplete="off">
+                </div>
 
                 <div class="faq-tools reveal">
                     <div class="filter-buttons">
@@ -203,6 +208,8 @@
                     </div>
                     <button class="expand-all" id="expand-all">Expand all</button>
                 </div>
+
+                <p class="faq-empty" id="faq-empty" role="status" hidden>No questions match your search. Try another word, or <a href="contact.html">ask me directly</a>.</p>
 
                 <div class="faq">
                     <div class="faq-item" data-category="services">
@@ -221,7 +228,7 @@
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-answer">
-                            <p>Tax planning is where Gina started her career. The goal is that you pay no more tax than necessary while staying fully compliant with IRS rules.</p>
+                            <p>Tax planning is where I started my career. The goal is that you pay no more tax than necessary while staying fully compliant with IRS rules.</p>
                         </div>
                     </div>
 
@@ -271,7 +278,7 @@
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-answer">
-                            <p>With Gina directly. Love's Accounting is small by design, so you always talk to the person who handles your books.</p>
+                            <p>With me directly. Love's Accounting is small by design, so you always talk to the person who handles your books.</p>
                         </div>
                     </div>
 
