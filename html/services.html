@@ -146,6 +146,57 @@
         </section>
 
         <!-- 3. Fee estimator (JS feature). Prices are made up for this class demo. -->
+        <!-- 7. Quiz: which service do I need? (JS feature) -->
+        <section id="quiz">
+            <div class="container quiz-wrap">
+                <p class="eyebrow reveal">Not sure where to start?</p>
+                <h2 class="reveal">Which service do you need?</h2>
+                <p class="lead reveal">Answer three quick questions and I&rsquo;ll point you to the right service.</p>
+
+                <div class="card quiz-card reveal">
+                    <p class="quiz-progress" id="quiz-progress">Question 1 of 3</p>
+
+                    <div class="quiz-step active" data-step="1">
+                        <h3>What takes up most of your time?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-service="bookkeeping">Keeping track of receipts and invoices</button>
+                            <button class="quiz-option" data-service="payroll">Paying my team</button>
+                            <button class="quiz-option" data-service="tax">Worrying about tax season</button>
+                            <button class="quiz-option" data-service="reporting">Understanding my numbers</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-step" data-step="2">
+                        <h3>Do you use QuickBooks?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-service="quickbooks">Yes, but I&rsquo;m lost</button>
+                            <button class="quiz-option" data-service="accounting">Yes, and it works fine</button>
+                            <button class="quiz-option" data-service="bookkeeping">No, I don&rsquo;t use any software</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-step" data-step="3">
+                        <h3>What matters most to you this year?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-service="tax">Paying less tax</button>
+                            <button class="quiz-option" data-service="payroll">Following HR laws</button>
+                            <button class="quiz-option" data-service="reporting">Growing my business</button>
+                            <button class="quiz-option" data-service="bookkeeping">Getting organized</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-result" id="quiz-result" hidden>
+                        <p class="eyebrow">My recommendation</p>
+                        <h3 id="quiz-result-title"></h3>
+                        <p id="quiz-result-text"></p>
+                        <div class="quiz-buttons">
+                            <a class="btn" id="quiz-result-link" href="#estimator">See a price estimate</a>
+                            <button class="btn btn-outline" id="quiz-restart">Start again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
         <section id="estimator">
             <div class="container">
                 <p class="eyebrow reveal">Fee estimator</p>

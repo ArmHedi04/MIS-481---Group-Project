@@ -195,3 +195,115 @@
         margin: 0;
     }
 }
+
+/* ---------- 8b. Service quiz ---------- */
+#quiz {
+    scroll-margin-top: 80px;
+}
+
+.quiz-wrap {
+    max-width: 800px;
+}
+
+.quiz-card {
+    margin-top: 2rem;
+}
+
+.quiz-card:hover {
+    transform: none;          /* the card does not jump while you click inside it */
+}
+
+.quiz-progress {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.quiz-step h3,
+.quiz-result h3 {
+    margin: 0 0 1.25rem;
+}
+
+/* Only the current question is shown */
+.quiz-step {
+    display: none;
+}
+
+.quiz-step.active {
+    display: block;
+    animation: fade-in 0.3s ease;
+}
+
+/* Answer buttons: one column on mobile, all the same size */
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.quiz-option {
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.quiz-option:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.quiz-result {
+    animation: fade-in 0.3s ease;
+}
+
+.quiz-result p {
+    color: var(--text-muted);
+}
+
+/* Result buttons: one column on mobile, same size side by side on desktop */
+.quiz-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.quiz-buttons .btn {
+    width: 100%;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+button.btn {
+    font-family: var(--font);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 900px) {
+    .quiz-options {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .quiz-buttons {
+        flex-direction: row;
+    }
+
+    .quiz-buttons .btn {
+        width: 210px;
+    }
+}
