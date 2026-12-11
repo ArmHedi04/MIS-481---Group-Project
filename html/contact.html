@@ -113,8 +113,26 @@
                                 </select>
                             </div>
                             <div class="form-field">
+                                <label for="meeting-type">Meeting preference</label>
+                                <select id="meeting-type" name="meeting-type" required>
+                                    <option value="" selected disabled>Select how to meet</option>
+                                    <option value="in-person">In person</option>
+                                    <option value="virtual">Virtual meeting</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
                                 <label for="preferred-date">Preferred date</label>
                                 <input id="preferred-date" name="preferred-date" type="date" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="preferred-time">Preferred time</label>
+                                <select id="preferred-time" name="preferred-time" required disabled aria-describedby="appointment-time-hint">
+                                    <option value="" selected>Select a date first</option>
+                                </select>
+                                <p class="form-note">Each meeting is 30 minutes.</p>
+                                <p class="form-note" id="appointment-time-hint" aria-live="polite">Choose a date to view available times.</p>
                             </div>
                         </div>
                         <div class="form-field">

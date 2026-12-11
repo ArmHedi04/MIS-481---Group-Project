@@ -25,7 +25,7 @@ Forms work in demo mode only: nothing is sent or stored.
 | Home | `html/home.html` | Armaan | Animated stats counters, embedded intro video |
 | Services | `html/services.html` | Brendan | Fee estimator (illustrative prices) |
 | About | `html/about.html` | Carmen | Concern tabs, "Read more" for Meet Gina, FAQ filters and "Expand all" |
-| Contact | `html/contact.html` | Leonardo | Appointment request form with validation (demo mode), business hours, map |
+| Contact | `html/contact.html` | Leonardo | Appointment request form with in-person or virtual preference and weekday date/time validation during business hours (demo mode), business hours, map |
 
 ## Shared features (every page)
 
