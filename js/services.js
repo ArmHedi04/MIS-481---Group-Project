@@ -3,6 +3,7 @@
 // Owner: Brendan
 // 1. Price list   2. Calculate the estimate   3. Update the page
 // 4. "Estimate this service" links   5. Service chosen on the Home page
+// 6. Service quiz (added by Carmen)
 // Prices are made up for this academic demo, not real quotes.
 // ==========================================================
 
@@ -124,4 +125,82 @@ if (estimatorForm) {
     }
 
     updateEstimate();
+}
+
+// ---------- 6. Service quiz ----------
+// Every answer button has data-service. Each click adds one point to that service.
+// After the last question, the service with the most points is recommended.
+const quizSteps = document.querySelectorAll(".quiz-step");
+const quizOptions = document.querySelectorAll(".quiz-option");
+const quizProgress = document.querySelector("#quiz-progress");
+const quizResult = document.querySelector("#quiz-result");
+const quizRestart = document.querySelector("#quiz-restart");
+
+// What the result shows for each service. The keys match the estimator's price list.
+const quizServices = {
+    bookkeeping: { name: "Bookkeeping", text: "Clear, up-to-date books, so you always know where your money goes without chasing receipts yourself." },
+    accounting:  { name: "Accounting", text: "Your books are in good shape. I can take care of the full accounting picture so you can focus on your business." },
+    tax:         { name: "Tax planning", text: "We plan ahead all year, so you pay what you owe and not a dollar more." },
+    payroll:     { name: "Payroll & HR", text: "I run payroll and keep you on the right side of San Diego and California HR laws." },
+    quickbooks:  { name: "QuickBooks training", text: "One-on-one sessions so you understand QuickBooks and can manage your own books." },
+    reporting:   { name: "Financial reporting & analysis", text: "Reports that show how your business is really doing, so you can make better decisions." }
+};
+
+let quizPoints = {};
+let currentStep = 1;
+
+for (let option of quizOptions) {
+    option.addEventListener("click", function () {
+        // Add one point to the service of the answer
+        const service = option.dataset.service;
+        quizPoints[service] = (quizPoints[service] || 0) + 1;
+
+        if (currentStep < quizSteps.length) {
+            currentStep++;
+            showQuizStep(currentStep);
+        } else {
+            showQuizResult();
+        }
+    });
+}
+
+function showQuizStep(step) {
+    for (let quizStep of quizSteps) {
+        quizStep.classList.toggle("active", Number(quizStep.dataset.step) === step);
+    }
+    quizProgress.textContent = "Question " + step + " of " + quizSteps.length;
+}
+
+function showQuizResult() {
+    // Find the service with the most points
+    let best = "bookkeeping";
+    for (let service in quizPoints) {
+        if (quizPoints[service] > (quizPoints[best] || 0)) {
+            best = service;
+        }
+    }
+
+    // Hide the questions and show the recommendation
+    for (let quizStep of quizSteps) {
+        quizStep.classList.remove("active");
+    }
+    quizProgress.hidden = true;
+    document.querySelector("#quiz-result-title").textContent = quizServices[best].name;
+    document.querySelector("#quiz-result-text").textContent = quizServices[best].text;
+    // The button jumps to the estimator with this service already chosen
+    // (changeService is the function from block 3 above)
+    document.querySelector("#quiz-result-link").onclick = function () {
+        changeService(best);
+    };
+    quizResult.hidden = false;
+}
+
+if (quizRestart) {
+    quizRestart.addEventListener("click", function () {
+        quizPoints = {};
+        currentStep = 1;
+        quizResult.hidden = true;
+        quizProgress.hidden = false;
+        showQuizStep(1);
+    });
 }
